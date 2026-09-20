@@ -25,7 +25,7 @@ const nutritionIncludes = [
 
 export function MethodsSection() {
   return (
-    <section id="gallery" className="scroll-mt-24">
+    <section id="services" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
           <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
