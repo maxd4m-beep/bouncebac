@@ -25,32 +25,35 @@ const nutritionIncludes = [
 
 export function MethodsSection() {
   return (
-    <section id="gallery" className="scroll-mt-20 border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
-        <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-          <span className="inline-block size-1.5 rounded-full bg-primary" aria-hidden="true" />
+    <section id="gallery" className="scroll-mt-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+          <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
           Training and Nutrition
         </p>
 
-        <h2 className="font-heading text-4xl font-black tracking-tight text-foreground md:text-6xl">
+        <h2 className="mt-8 font-heading text-4xl font-black tracking-tight text-foreground md:text-6xl">
           My Methods
         </h2>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2">
           {methods.map((method) => (
-            <div key={method.title} className="rounded-lg border border-border bg-card p-6">
-              <h3 className="font-heading text-lg font-bold text-foreground">{method.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{method.text}</p>
+            <div
+              key={method.title}
+              className="group rounded-2xl border border-border bg-card p-8 transition-colors hover:border-primary/40"
+            >
+              <h3 className="font-heading text-xl font-bold text-foreground">{method.title}</h3>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{method.text}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-[1fr_340px]">
+        <div className="mt-24 grid gap-10 md:grid-cols-[1fr_380px]">
           <div>
-            <h3 className="font-heading text-2xl font-bold text-foreground md:text-3xl">
+            <h3 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Certified Sports Nutritionist
             </h3>
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
+            <div className="mt-7 space-y-5 text-base leading-relaxed text-muted-foreground">
               <p>
                 Fitness training nutrition includes eating a healthy, balanced diet with enough
                 carbohydrates, protein, and healthy fats. Most importantly, it means staying
@@ -72,22 +75,25 @@ export function MethodsSection() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-border bg-card p-6">
-            <h3 className="font-heading text-base font-bold text-foreground">
+          <div className="surface-glow h-fit rounded-2xl border border-border p-8">
+            <h3 className="font-heading text-lg font-bold text-foreground">
               Nutrition coaching that supports performance
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Good nutrition is not a restriction &mdash; it&apos;s a strategy. We focus on habits
               that support energy, recovery, and long-term progress instead of quick fixes or fad
               diets.
             </p>
-            <p className="mt-6 text-sm font-semibold text-foreground">
+            <p className="mt-7 text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
               What nutrition coaching includes
             </p>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-4 space-y-3.5">
               {nutritionIncludes.map((item) => (
-                <li key={item} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
-                  <span className="mt-1 text-primary" aria-hidden="true">&rsaquo;</span>
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                  <span
+                    className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-primary"
+                    aria-hidden="true"
+                  />
                   {item}
                 </li>
               ))}

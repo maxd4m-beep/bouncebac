@@ -3,37 +3,55 @@ const programsFor = ['Beginners', 'Intermediates', 'Advanced', 'Youth', 'Seniors
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-      <span className="inline-block size-1.5 rounded-full bg-primary" aria-hidden="true" />
+    <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+      <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
       {children}
     </p>
   )
 }
 
+function ExpertiseList({ label, items }: { label: string; items: string[] }) {
+  return (
+    <div>
+      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        {label}
+      </p>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex items-center gap-3 text-sm font-medium text-foreground">
+            <span className="inline-block size-1.5 rounded-full bg-primary" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function StorySection() {
   return (
-    <section id="home" className="scroll-mt-20 border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:py-24">
+    <section id="home" className="scroll-mt-24">
+      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
         <Eyebrow>Personalized Fitness for Central Florida</Eyebrow>
 
-        <div className="grid items-start gap-8 md:grid-cols-[1fr_360px]">
+        <div className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_420px]">
           <div>
-            <h1 className="font-heading text-5xl font-black tracking-tight text-foreground md:text-7xl">
+            <h1 className="font-heading text-6xl font-black leading-[0.95] tracking-tight text-foreground md:text-8xl">
               My Story
             </h1>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground">
               BounceBackFiTT is built for people who want to reclaim their fitness without losing
               momentum to schedules, travel, or motivation. We bring the training to you.
             </p>
           </div>
 
-          <div className="flex aspect-video items-center justify-center rounded-lg border border-border bg-card">
+          <div className="surface-glow flex aspect-video items-center justify-center rounded-2xl border border-border">
             <span className="font-heading text-2xl font-bold text-muted-foreground">Video</span>
           </div>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-[1fr_360px]">
-          <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
+        <div className="mt-20 grid gap-10 md:grid-cols-[1fr_420px]">
+          <div className="max-w-xl text-base leading-relaxed text-muted-foreground">
             <p>
               Hello, I&apos;m Frederick, owner of BounceBackFiTTLLC. People often ask why I chose
               this route. It&apos;s simple: most of us have been in a place where life moved us away
@@ -44,57 +62,32 @@ export function StorySection() {
             </p>
           </div>
 
-          <aside className="rounded-lg border border-border bg-card p-6">
-            <h2 className="font-heading text-lg font-bold text-foreground">Areas of Expertise</h2>
-
-            <div className="mt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-                Certified In
-              </p>
-              <ul className="mt-3 space-y-2">
-                {certifiedIn.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-foreground">
-                    <span className="text-primary" aria-hidden="true">
-                      &rsaquo;
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-                Programs For
-              </p>
-              <ul className="mt-3 space-y-2">
-                {programsFor.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-foreground">
-                    <span className="text-primary" aria-hidden="true">
-                      &rsaquo;
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+          <aside className="rounded-2xl border border-border bg-card p-8">
+            <h2 className="font-heading text-xl font-bold text-foreground">Areas of Expertise</h2>
+            <div className="mt-6 space-y-7">
+              <ExpertiseList label="Certified In" items={certifiedIn} />
+              <ExpertiseList label="Programs For" items={programsFor} />
             </div>
           </aside>
         </div>
 
-        <div id="about" className="mt-12 scroll-mt-20 grid gap-6 rounded-lg border border-border bg-card p-6 md:grid-cols-[220px_1fr]">
+        <div
+          id="about"
+          className="mt-10 grid scroll-mt-24 items-center gap-8 rounded-2xl border border-border bg-card p-8 md:grid-cols-[260px_1fr] md:p-10"
+        >
           <img
             src="/images/frederick.png"
             alt="Frederick, owner and Master Trainer at BounceBackFiTT"
-            className="h-full w-full rounded-lg object-cover"
+            className="aspect-[3/4] w-full rounded-xl object-cover"
           />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
               Founder
             </p>
-            <h3 className="mt-2 font-heading text-lg font-bold text-foreground">
+            <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground">
               Master Trainer · Personal Trainer · Sports Nutritionist
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               I created BounceBackFiTT because I believe fitness should be flexible, supportive, and
               rooted in real accountability. Whether you&apos;re starting from zero, rebuilding
               after a setback, or preparing for performance, the goal is the same: build a healthier
