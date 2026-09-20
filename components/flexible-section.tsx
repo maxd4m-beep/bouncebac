@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const meansForYou = [
   'Train at home, outdoors, or in a private setting that works for you',
   'Flexible scheduling designed to fit around work, family, and travel',
@@ -103,12 +105,12 @@ export function FlexibleSection() {
                 If you&apos;re tired of starting over, tired of feeling stuck, or tired of training
                 alone without direction, let&apos;s build a plan that actually works for you.
               </p>
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 className="mt-6 flex h-11 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 Make it happen
-              </a>
+              </Link>
             </div>
           </div>
         </div>
