@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 type MediaItem =
@@ -8,11 +8,6 @@ type MediaItem =
   | { type: 'video'; src: string; label: string }
 
 const media: MediaItem[] = [
-  {
-    type: 'image',
-    src: '/images/frederick.png',
-    alt: 'Frederick, owner and Master Trainer at BounceBackFiTT',
-  },
   { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion' },
   {
     type: 'image',
@@ -33,12 +28,29 @@ const media: MediaItem[] = [
   { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight' },
 ]
 
+function PlayIcon({ className }: { className?: string }) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
+
 function VideoTile({ src, label }: { src: string; label: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
+  const play = () => {
+    const el = videoRef.current
+    if (!el) return
+    void el.play()
+    setPlaying(true)
+  }
+
   return (
-    <figure className="group relative block break-inside-avoid overflow-hidden rounded-2xl border border-border bg-card">
+    <figure className="group relative block break-inside-avoid overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border/60 transition-all duration-300 hover:shadow-xl hover:ring-border">
       <video
+        ref={videoRef}
         className="w-full object-cover"
         src={src}
         muted
@@ -46,39 +58,24 @@ function VideoTile({ src, label }: { src: string; label: string }) {
         playsInline
         controls={playing}
         aria-label={label}
-        onClick={(e) => {
-          const el = e.currentTarget
-          if (el.paused) {
-            void el.play()
-            setPlaying(true)
-          }
-        }}
+        onPause={() => setPlaying(false)}
+        onPlay={() => setPlaying(true)}
       />
       {!playing && (
         <button
           type="button"
-          onClick={(e) => {
-            const el =
-              e.currentTarget.parentElement?.querySelector('video')
-            if (el) {
-              void el.play()
-              setPlaying(true)
-            }
-          }}
-          className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/40"
+          onClick={play}
+          className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5 text-left transition-colors"
           aria-label={`Play ${label}`}
         >
-          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-105">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              className="ml-1"
-            >
-              <path d="M8 5v14l11-7z" />
-            </svg>
+          <span className="absolute inset-0 flex items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/90 text-primary-foreground shadow-lg ring-4 ring-white/10 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+              <PlayIcon className="ml-1" />
+            </span>
+          </span>
+          <span className="relative flex items-center gap-2 text-sm font-medium text-white">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+            {label}
           </span>
         </button>
       )}
@@ -106,39 +103,55 @@ export function GalleryGrid() {
 
   return (
     <>
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
         {media.map((item) =>
           item.type === 'image' ? (
             <button
               key={item.src}
               type="button"
               onClick={() => setLightbox({ src: item.src, alt: item.alt })}
-              className="group block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-2xl border border-border bg-card"
+              className="group relative block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border/60 transition-all duration-300 hover:shadow-xl hover:ring-border"
               aria-label={`Expand image: ${item.alt}`}
             >
               <img
                 src={item.src || '/placeholder.svg'}
                 alt={item.alt}
                 loading="lazy"
-                className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
+              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <span className="pointer-events-none absolute bottom-4 right-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </button>
           ) : (
             <VideoTile key={item.src} src={item.src} label={item.label} />
           ),
         )}
 
-        <div className="surface-glow break-inside-avoid rounded-2xl border border-border p-8">
-          <h2 className="font-heading text-xl font-bold text-foreground">
+        <div className="surface-glow break-inside-avoid rounded-2xl p-8 ring-1 ring-border/60">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+            Your turn
+          </span>
+          <h2 className="mt-4 font-heading text-2xl font-bold text-foreground text-balance">
             Want to be in the next photo?
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
             Your first consultation is completely free. Let&apos;s talk about your goals and build a
             plan that actually works for your life.
           </p>
           <Link
             href="/contact"
-            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
           >
             Book your free consultation
           </Link>
@@ -151,7 +164,7 @@ export function GalleryGrid() {
           aria-modal="true"
           aria-label={lightbox.alt}
           onClick={close}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm md:p-10"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md md:p-10"
         >
           <button
             type="button"
