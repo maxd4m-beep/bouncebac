@@ -17,8 +17,8 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { label: 'Home', href: '/#home', section: 'home' },
   { label: 'About', href: '/#about', section: 'about' },
-  { label: 'Gallery', href: '/gallery' },
   { label: 'Services', href: '/#services', section: 'services' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Shop', href: '/shop' },
   { label: 'Contact', href: '/contact' },
 ]
