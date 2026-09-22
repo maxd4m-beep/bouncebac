@@ -65,13 +65,20 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
-        <Link href="/#home" className="leading-tight" onClick={() => setOpen(false)}>
-          <p className="font-heading text-base font-extrabold tracking-tight text-foreground">
-            BounceBackFiTT
-          </p>
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            Mobile Personal Training
-          </p>
+        <Link href="/#home" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <img
+            src="/images/logo.png"
+            alt="BounceBackFiTT LLC"
+            className="size-14 rounded-full object-contain sm:size-16"
+          />
+          <span className="hidden leading-tight sm:block">
+            <span className="block font-heading text-base font-extrabold tracking-tight text-foreground">
+              BounceBackFiTT
+            </span>
+            <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+              Mobile Personal Training
+            </span>
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">

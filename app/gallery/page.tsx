@@ -18,7 +18,7 @@ export default function GalleryPage() {
       />
 
       <section className="scroll-mt-24">
-        <div className="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
+        <div className="mx-auto max-w-6xl px-3 pb-14 sm:px-6 sm:pb-20 md:pb-28">
           <GalleryGrid />
         </div>
       </section>
