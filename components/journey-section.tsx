@@ -24,8 +24,8 @@ export function JourneySection() {
 
   return (
     <section id="contact" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="rounded-3xl border border-border bg-card/60 px-6 py-20 md:px-14 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="rounded-3xl border border-border bg-card/60 px-5 py-14 sm:px-6 sm:py-20 md:px-14 md:py-28">
           <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
             Get in Touch
@@ -39,7 +39,7 @@ export function JourneySection() {
             plan that actually works for your life.
           </p>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-[1fr_380px]">
+          <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-[1fr_380px]">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-foreground">
@@ -92,7 +92,7 @@ export function JourneySection() {
             </form>
 
             <div className="space-y-6">
-              <div className="rounded-2xl border border-border bg-background/60 p-8">
+              <div className="rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
                 <h3 className="font-heading text-lg font-bold text-foreground">Contact Info</h3>
                 <dl className="mt-5 space-y-5">
                   {contactInfo.map((info) => (
@@ -106,7 +106,7 @@ export function JourneySection() {
                 </dl>
               </div>
 
-              <div className="rounded-2xl bg-primary p-8 text-primary-foreground">
+              <div className="rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
                 <h3 className="font-heading text-lg font-bold">Free First Session</h3>
                 <p className="mt-4 text-base leading-relaxed text-primary-foreground/85">
                   Your first consultation is completely free. No commitment, no pressure &mdash;
@@ -114,7 +114,7 @@ export function JourneySection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-border bg-background/60 p-8">
+              <div className="rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
                 <h3 className="font-heading text-lg font-bold text-foreground">Mobile Training</h3>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   I come to you &mdash; at home, outdoors, or any private setting. No gym required,

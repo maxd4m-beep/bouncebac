@@ -24,7 +24,7 @@ function Bullet() {
 export function FlexibleSection() {
   return (
     <section className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 md:py-28">
         <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
           <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
           Flexible Training for Real Lives
@@ -34,7 +34,7 @@ export function FlexibleSection() {
           Can&apos;t commit to a gym or travel to a set location? No problem.
         </h2>
 
-        <div className="mt-14 grid gap-8 md:grid-cols-[1fr_380px]">
+        <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-[1fr_380px]">
           <div>
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
               To better serve every client, I travel to the location of your choice and work around
@@ -56,7 +56,7 @@ export function FlexibleSection() {
               ))}
             </ul>
 
-            <figure className="mt-10 rounded-2xl border border-border bg-card p-8">
+            <figure className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
               <blockquote className="font-heading text-xl font-bold leading-snug text-foreground">
                 &quot;There is no space in between what you want to happen &amp; what you have to do
                 to make it happen.&quot;
@@ -73,7 +73,7 @@ export function FlexibleSection() {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-2xl bg-secondary p-8 text-secondary-foreground">
+            <div className="rounded-2xl bg-secondary p-6 text-secondary-foreground sm:p-8">
               <h3 className="font-heading text-lg font-bold">
                 BounceBackFiTTLLC is a Mobile Business!
               </h3>
@@ -97,7 +97,7 @@ export function FlexibleSection() {
               </ul>
             </div>
 
-            <div className="surface-glow rounded-2xl border border-border p-8">
+            <div className="surface-glow rounded-2xl border border-border p-6 sm:p-8">
               <h3 className="font-heading text-lg font-bold text-foreground">
                 Are you ready for changes?
               </h3>

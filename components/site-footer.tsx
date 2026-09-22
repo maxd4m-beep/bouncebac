@@ -1,7 +1,7 @@
 export function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+    <footer className="mt-14 border-t border-border sm:mt-20">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <p className="font-heading text-xl font-extrabold tracking-tight text-foreground">
           BounceBackFiTT
         </p>

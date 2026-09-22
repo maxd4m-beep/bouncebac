@@ -11,8 +11,8 @@ const pillars = [
 export function ResultsSection() {
   return (
     <section className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="rounded-3xl border border-border bg-card/60 px-6 py-20 md:px-14 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="rounded-3xl border border-border bg-card/60 px-5 py-14 sm:px-6 sm:py-20 md:px-14 md:py-28">
           <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
             <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
             Accountability and Results
@@ -22,7 +22,7 @@ export function ResultsSection() {
             100% Results Guaranteed
           </h2>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-[1fr_380px]">
+          <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-[1fr_380px]">
             <div>
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
                 What has become a cornerstone of success throughout my journey are four words:
@@ -60,7 +60,7 @@ export function ResultsSection() {
             </div>
 
             <div className="space-y-6">
-              <div className="rounded-2xl border border-border bg-background/60 p-8">
+              <div className="rounded-2xl border border-border bg-background/60 p-6 sm:p-8">
                 <h3 className="font-heading text-lg font-bold text-foreground">
                   Workout Inspirations
                 </h3>
@@ -73,7 +73,7 @@ export function ResultsSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-primary p-8 text-primary-foreground">
+              <div className="rounded-2xl bg-primary p-6 text-primary-foreground sm:p-8">
                 <h3 className="font-heading text-lg font-bold">
                   So let&apos;s embark on a prosperous journey.
                 </h3>

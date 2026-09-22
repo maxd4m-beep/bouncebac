@@ -26,7 +26,7 @@ const nutritionIncludes = [
 export function MethodsSection() {
   return (
     <section id="services" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 md:py-28">
         <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
           <span className="inline-block h-px w-6 bg-primary" aria-hidden="true" />
           Training and Nutrition
@@ -36,11 +36,11 @@ export function MethodsSection() {
           My Methods
         </h2>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2">
           {methods.map((method) => (
             <div
               key={method.title}
-              className="group rounded-2xl border border-border bg-card p-8 transition-colors hover:border-primary/40"
+              className="group rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40 sm:p-8"
             >
               <h3 className="font-heading text-xl font-bold text-foreground">{method.title}</h3>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground">{method.text}</p>
@@ -48,7 +48,7 @@ export function MethodsSection() {
           ))}
         </div>
 
-        <div className="mt-24 grid gap-10 md:grid-cols-[1fr_380px]">
+        <div className="mt-16 grid gap-8 sm:mt-24 md:grid-cols-[1fr_380px] md:gap-10">
           <div>
             <h3 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Certified Sports Nutritionist
@@ -75,7 +75,7 @@ export function MethodsSection() {
             </div>
           </div>
 
-          <div className="surface-glow h-fit rounded-2xl border border-border p-8">
+          <div className="surface-glow h-fit rounded-2xl border border-border p-6 sm:p-8">
             <h3 className="font-heading text-lg font-bold text-foreground">
               Nutrition coaching that supports performance
             </h3>

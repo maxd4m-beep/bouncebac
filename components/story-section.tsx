@@ -31,26 +31,32 @@ function ExpertiseList({ label, items }: { label: string; items: string[] }) {
 export function StorySection() {
   return (
     <section id="home" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 md:py-28">
         <Eyebrow>Personalized Fitness for Central Florida</Eyebrow>
 
-        <div className="mt-8 grid items-center gap-10 md:grid-cols-[1fr_420px]">
+        <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_420px] md:gap-10">
           <div>
-            <h1 className="font-heading text-6xl font-black leading-[0.95] tracking-tight text-foreground md:text-8xl">
+            <h1 className="font-heading text-5xl font-black leading-[0.95] tracking-tight text-foreground sm:text-6xl md:text-8xl">
               My Story
             </h1>
-            <p className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:mt-7">
               BounceBackFiTT is built for people who want to reclaim their fitness without losing
               momentum to schedules, travel, or motivation. We bring the training to you.
             </p>
           </div>
 
-          <div className="surface-glow flex aspect-video items-center justify-center rounded-2xl border border-border">
-            <span className="font-heading text-2xl font-bold text-muted-foreground">Video</span>
+          <div className="surface-glow overflow-hidden rounded-2xl border border-border">
+            <iframe
+              className="aspect-video w-full"
+              src="https://www.youtube.com/embed/FJgxoo6D1Pk"
+              title="BounceBackFiTT training video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
         </div>
 
-        <div className="mt-20 grid gap-10 md:grid-cols-[1fr_420px]">
+        <div className="mt-14 grid gap-8 md:mt-20 md:grid-cols-[1fr_420px] md:gap-10">
           <div className="max-w-xl text-base leading-relaxed text-muted-foreground">
             <p>
               Hello, I&apos;m Frederick, owner of BounceBackFiTTLLC. People often ask why I chose
@@ -62,7 +68,7 @@ export function StorySection() {
             </p>
           </div>
 
-          <aside className="rounded-2xl border border-border bg-card p-8">
+          <aside className="rounded-2xl border border-border bg-card p-6 sm:p-8">
             <h2 className="font-heading text-xl font-bold text-foreground">Areas of Expertise</h2>
             <div className="mt-6 space-y-7">
               <ExpertiseList label="Certified In" items={certifiedIn} />
@@ -73,12 +79,12 @@ export function StorySection() {
 
         <div
           id="about"
-          className="mt-10 grid scroll-mt-24 items-center gap-8 rounded-2xl border border-border bg-card p-8 md:grid-cols-[260px_1fr] md:p-10"
+          className="mt-10 grid scroll-mt-24 items-center gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8 md:grid-cols-[260px_1fr] md:p-10"
         >
           <img
             src="/images/frederick.png"
             alt="Frederick, owner and Master Trainer at BounceBackFiTT"
-            className="aspect-[3/4] w-full rounded-xl object-cover"
+            className="mx-auto aspect-[3/4] w-full max-w-[260px] rounded-xl object-cover md:mx-0 md:max-w-none"
           />
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
