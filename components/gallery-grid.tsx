@@ -137,26 +137,31 @@ export function GalleryGrid() {
           ),
         )}
 
-        <div className="surface-glow break-inside-avoid rounded-2xl p-8 ring-1 ring-border/60">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
-            Your turn
-          </span>
-          <h2 className="mt-4 font-heading text-2xl font-bold text-foreground text-balance">
-            Want to be in the next photo?
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground text-pretty">
-            Your first consultation is completely free. Let&apos;s talk about your goals and build a
-            plan that actually works for your life.
-          </p>
+      </div>
+
+      <section className="surface-glow mt-8 rounded-3xl p-6 ring-1 ring-border/60 sm:mt-10 sm:p-10 md:p-12">
+        <div className="mx-auto flex max-w-3xl flex-col items-start text-left md:flex-row md:items-center md:justify-between md:gap-10">
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" />
+              Your turn
+            </span>
+            <h2 className="mt-3 font-heading text-2xl font-bold leading-tight text-foreground text-balance sm:text-3xl">
+              Want to be in the next photo?
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground text-pretty sm:text-base">
+              Your first consultation is completely free. Let&apos;s talk about your goals and build a
+              plan that actually works for your life.
+            </p>
+          </div>
           <Link
             href="/contact"
-            className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
+            className="mt-6 inline-flex h-11 w-full shrink-0 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md md:mt-0 md:w-auto"
           >
             Book your free consultation
           </Link>
         </div>
-      </div>
+      </section>
 
       {lightbox && (
         <div
