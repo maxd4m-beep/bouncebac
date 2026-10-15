@@ -32,16 +32,52 @@ export function StorySection() {
   return (
     <section id="home" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 md:py-28">
-        <Eyebrow>Personalized Fitness for Central Florida</Eyebrow>
+        <Eyebrow>Meet the founder</Eyebrow>
 
-        <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_420px] md:gap-10">
+        <div
+          id="about"
+          className="mt-8 grid scroll-mt-24 items-center gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8 md:grid-cols-[260px_1fr] md:p-10"
+        >
+          <img
+            src="/images/frederick.png"
+            alt="Frederick, owner and Master Trainer at BounceBackFiTT LLC"
+            className="mx-auto aspect-[3/4] w-full max-w-[260px] rounded-xl object-cover md:mx-0 md:max-w-none"
+          />
           <div>
-            <h1 className="font-heading text-5xl font-black leading-[0.95] tracking-tight text-foreground sm:text-6xl md:text-8xl">
-              My Story
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
+              Frederick · Founder
+            </p>
+            <h1 className="mt-3 font-heading text-4xl font-black leading-[0.98] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+              The person behind the bounce back.
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:mt-7">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+              Hello, I&apos;m Frederick, owner of BounceBackFiTT LLC. I created this business because I
+              believe fitness should be flexible, supportive, and rooted in real accountability.
+              Whether you&apos;re starting from zero, rebuilding after a setback, or preparing for
+              performance, the goal is the same: build a healthier lifestyle that actually lasts.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              I&apos;m a Master Trainer, Personal Trainer, and Sports Nutritionist, here to help you
+              build confidence, strength, and momentum one practical step at a time.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-16 grid items-center gap-8 md:grid-cols-[1fr_420px] md:gap-10">
+          <div>
+            <Eyebrow>About the business</Eyebrow>
+            <h2 className="mt-6 font-heading text-5xl font-black leading-[0.95] tracking-tight text-foreground sm:text-6xl md:text-7xl">
+              My Story
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               BounceBackFiTT LLC is built for people who want to reclaim their fitness without losing
               momentum to schedules, travel, or motivation. We bring the training to you.
+            </p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
+              People often ask why I chose this route. It&apos;s simple: most of us have been in a place
+              where life moved us away from our health and fitness goals. When it&apos;s time to get back
+              on track, we say &quot;I need to bounce back.&quot; I say &quot;BounceBackFiTT LLC&quot; — with the two
+              T&apos;s representing the training and tension that help people move forward with confidence.
             </p>
           </div>
 
@@ -56,51 +92,13 @@ export function StorySection() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-8 md:mt-20 md:grid-cols-[1fr_420px] md:gap-10">
-          <div className="max-w-xl text-base leading-relaxed text-muted-foreground">
-            <p>
-              Hello, I&apos;m Frederick, owner of BounceBackFiTT LLC. People often ask why I chose
-              this route. It&apos;s simple: most of us have been in a place where life moved us away
-              from our health and fitness goals. When it&apos;s time to get back on track, we say
-              &quot;I need to bounce back.&quot; I say &quot;BounceBackFiTT LLC&quot; &mdash; with the
-              two T&apos;s representing the training and tension that help people move forward with
-              confidence.
-            </p>
+        <aside className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="font-heading text-xl font-bold text-foreground">Areas of Expertise</h2>
+          <div className="mt-6 grid gap-7 sm:grid-cols-2">
+            <ExpertiseList label="Certified In" items={certifiedIn} />
+            <ExpertiseList label="Programs For" items={programsFor} />
           </div>
-
-          <aside className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h2 className="font-heading text-xl font-bold text-foreground">Areas of Expertise</h2>
-            <div className="mt-6 space-y-7">
-              <ExpertiseList label="Certified In" items={certifiedIn} />
-              <ExpertiseList label="Programs For" items={programsFor} />
-            </div>
-          </aside>
-        </div>
-
-        <div
-          id="about"
-          className="mt-10 grid scroll-mt-24 items-center gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8 md:grid-cols-[260px_1fr] md:p-10"
-        >
-          <img
-            src="/images/frederick.png"
-            alt="Frederick, owner and Master Trainer at BounceBackFiTT LLC"
-            className="mx-auto aspect-[3/4] w-full max-w-[260px] rounded-xl object-cover md:mx-0 md:max-w-none"
-          />
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
-              Founder
-            </p>
-            <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground">
-              Master Trainer · Personal Trainer · Sports Nutritionist
-            </h3>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              I created BounceBackFiTT LLC because I believe fitness should be flexible, supportive, and
-              rooted in real accountability. Whether you&apos;re starting from zero, rebuilding
-              after a setback, or preparing for performance, the goal is the same: build a healthier
-              lifestyle that actually lasts.
-            </p>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
   )
