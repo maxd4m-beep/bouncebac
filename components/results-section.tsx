@@ -54,7 +54,7 @@ export function ResultsSection() {
                 <p className="text-base leading-relaxed text-muted-foreground">
                   A guarantee is not a magic promise. It&apos;s a commitment to coaching,
                   accountability, and a clear plan. If you show up, do the work, and stay
-                  consistent, the results will follow. That&apos;s what BounceBackFiTT is built on.
+                  consistent, the results will follow. That&apos;s what BounceBackFiTT LLC is built on.
                 </p>
               </div>
             </div>

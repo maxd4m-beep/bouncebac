@@ -3,9 +3,9 @@ import { PageHero } from '@/components/page-hero'
 import { GalleryGrid } from '@/components/gallery-grid'
 
 export const metadata: Metadata = {
-  title: 'Gallery — BounceBackFiTT',
+  title: 'Gallery — BounceBackFiTT LLC',
   description:
-    'A look at mobile personal training with BounceBackFiTT across Central Florida — outdoor sessions, strength work, conditioning, and performance nutrition.',
+    'A look at mobile personal training with BounceBackFiTT LLC across Central Florida — outdoor sessions, strength work, conditioning, and performance nutrition.',
 }
 
 export default function GalleryPage() {
@@ -14,7 +14,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="In the Field"
         title="Gallery"
-        description="Real, personalized training across Central Florida — no gym required. Here is a look at the sessions, the work, and the mindset behind BounceBackFiTT."
+        description="Real, personalized training across Central Florida — no gym required. Here is a look at the sessions, the work, and the mindset behind BounceBackFiTT LLC."
       />
 
       <section className="scroll-mt-24">

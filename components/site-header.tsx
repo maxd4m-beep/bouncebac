@@ -73,7 +73,7 @@ export function SiteHeader() {
           />
           <span className="hidden leading-tight sm:block">
             <span className="block font-heading text-base font-extrabold tracking-tight text-foreground">
-              BounceBackFiTT
+              BounceBackFiTT LLC
             </span>
             <span className="block text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Mobile Personal Training

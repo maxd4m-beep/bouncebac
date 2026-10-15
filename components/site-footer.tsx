@@ -6,7 +6,7 @@ export function SiteFooter() {
           <img src="/images/logo.png" alt="BounceBackFiTT LLC" className="size-16 rounded-full object-contain" />
           <div>
             <p className="font-heading text-xl font-extrabold tracking-tight text-foreground">
-              BounceBackFiTT
+              BounceBackFiTT LLC
             </p>
             <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Mobile Personal Training
@@ -14,10 +14,10 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          BounceBackFiTT is a mobile personal training and sports nutrition business dedicated to
+          BounceBackFiTT LLC is a mobile personal training and sports nutrition business dedicated to
           helping individuals of all fitness levels reclaim their health and fitness goals. Led by
           certified Master Trainer, Personal Trainer, and Sports Nutritionist Frederick,
-          BounceBackFiTT provides personalized training that comes to you across Central Florida.
+          BounceBackFiTT LLC provides personalized training that comes to you across Central Florida.
         </p>
       </div>
     </footer>

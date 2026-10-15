@@ -62,7 +62,7 @@ export function FlexibleSection() {
                 to make it happen.&quot;
               </blockquote>
               <figcaption className="mt-3 text-sm font-semibold text-primary">
-                &mdash; Fred @ BounceBackFiTTLLC
+                &mdash; Fred @ BounceBackFiTT LLC
               </figcaption>
               <p className="mt-6 border-t border-border pt-6 text-base leading-relaxed text-muted-foreground">
                 Fitness is not just about the workout. It&apos;s about the habits, the
@@ -75,7 +75,7 @@ export function FlexibleSection() {
           <div className="space-y-6">
             <div className="rounded-2xl bg-secondary p-6 text-secondary-foreground sm:p-8">
               <h3 className="font-heading text-lg font-bold">
-                BounceBackFiTTLLC is a Mobile Business!
+                BounceBackFiTT LLC is a Mobile Business!
               </h3>
               <p className="mt-4 text-base leading-relaxed text-secondary-foreground/70">
                 That means I meet you where you are, adapt to your schedule, and build programs that

@@ -4,9 +4,9 @@ import { Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 
 export const metadata: Metadata = {
-  title: 'Shop — BounceBackFiTT',
+  title: 'Shop — BounceBackFiTT LLC',
   description:
-    'Mobile personal training and sports nutrition offerings from BounceBackFiTT across Central Florida — from a free first consultation to muscle gain, high-intensity, and performance nutrition coaching.',
+    'Mobile personal training and sports nutrition offerings from BounceBackFiTT LLC across Central Florida — from a free first consultation to muscle gain, high-intensity, and performance nutrition coaching.',
 }
 
 const offerings = [
@@ -100,7 +100,7 @@ export default function ShopPage() {
   return (
     <>
       <PageHero
-        eyebrow="Train With BounceBackFiTT"
+        eyebrow="Train With BounceBackFiTT LLC"
         title="Shop training & nutrition"
         description="Every offering is personalized and mobile. Start with a free consultation, then we build the plan that fits your goals, schedule, and life."
       />

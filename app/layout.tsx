@@ -18,9 +18,9 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
-  title: 'BounceBackFiTT — Mobile Personal Training',
+  title: 'BounceBackFiTT LLC — Mobile Personal Training',
   description:
-    'BounceBackFiTT is a mobile personal training and sports nutrition business dedicated to helping individuals of all fitness levels reclaim their health and fitness goals across Central Florida.',
+    'BounceBackFiTT LLC is a mobile personal training and sports nutrition business dedicated to helping individuals of all fitness levels reclaim their health and fitness goals across Central Florida.',
   generator: 'v0.app',
   icons: {
     icon: '/images/logo.png',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     apple: '/images/logo.png',
   },
   openGraph: {
-    title: 'BounceBackFiTT — Mobile Personal Training',
+    title: 'BounceBackFiTT LLC — Mobile Personal Training',
     description:
       'Personalized mobile training and sports nutrition across Central Florida.',
     type: 'website',
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'BounceBackFiTT — Mobile Personal Training',
+    title: 'BounceBackFiTT LLC — Mobile Personal Training',
     description: 'Personalized mobile training and sports nutrition across Central Florida.',
     images: ['/images/logo.png'],
   },

@@ -4,7 +4,7 @@ import { MethodsSection } from '@/components/methods-section'
 import { FlexibleSection } from '@/components/flexible-section'
 
 export const metadata: Metadata = {
-  title: 'Services — BounceBackFiTT',
+  title: 'Services — BounceBackFiTT LLC',
   description:
     'Mobile personal training and sports nutrition across Central Florida — muscle gain, high-intensity, supersets, cardio, and performance nutrition coaching that comes to you.',
 }
