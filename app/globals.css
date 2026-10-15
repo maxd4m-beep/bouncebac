@@ -91,6 +91,20 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer components {
   /* Ambient red gradient backdrop, tuned per theme */
   .gradient-backdrop {
@@ -117,6 +131,54 @@
   }
 
   /* Soft red glow used on feature panels */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .poppy-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--primary) 24%, transparent);
+    transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  }
+
+  .poppy-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 0.32) 50%, transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 600ms ease;
+  }
+
+  .poppy-button:hover {
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--primary) 34%, transparent);
+  }
+
+  .poppy-button:hover::before {
+    transform: translateX(120%);
+  }
+
+  .scroll-reveal .rounded-2xl {
+    transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+  }
+
+  .scroll-reveal .rounded-2xl:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    box-shadow: 0 18px 38px rgb(0 0 0 / 0.09);
+  }
+
   .surface-glow {
     background:
       radial-gradient(

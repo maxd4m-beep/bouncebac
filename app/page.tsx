@@ -4,16 +4,17 @@ import { ResultsSection } from '@/components/results-section'
 import { MethodsSection } from '@/components/methods-section'
 import { BodyTrainingSection } from '@/components/body-training-section'
 import { JourneySection } from '@/components/journey-section'
+import { ScrollReveal } from '@/components/scroll-reveal'
 
 export default function Page() {
   return (
     <>
-      <StorySection />
-      <FlexibleSection />
-      <ResultsSection />
-      <MethodsSection />
-      <BodyTrainingSection />
-      <JourneySection />
+      <ScrollReveal><StorySection /></ScrollReveal>
+      <ScrollReveal><FlexibleSection /></ScrollReveal>
+      <ScrollReveal><ResultsSection /></ScrollReveal>
+      <ScrollReveal><MethodsSection /></ScrollReveal>
+      <ScrollReveal><BodyTrainingSection /></ScrollReveal>
+      <ScrollReveal><JourneySection /></ScrollReveal>
     </>
   )
 }
