@@ -1,8 +1,12 @@
-import { Camera, Globe2, Music2, Play } from 'lucide-react'
+import { Camera, Music2, Play } from 'lucide-react'
+
+function FacebookMark() {
+  return <span className="font-bold text-base leading-none" aria-hidden="true">f</span>
+}
 
 const socialLinks = [
   { label: 'TikTok', href: 'https://www.tiktok.com/@bouncebackfittllc', icon: Music2 },
-  { label: 'Facebook', href: 'https://www.facebook.com/bouncebackfitt3733', icon: Globe2 },
+  { label: 'Facebook', href: 'https://www.facebook.com/bouncebackfitt3733', icon: FacebookMark },
   { label: 'Instagram', href: 'https://www.instagram.com/bouncebackfittllc_', icon: Camera },
   { label: 'YouTube', href: 'https://www.youtube.com/@bounce5233', icon: Play },
 ]
