@@ -30,7 +30,7 @@ export function FlexibleSection() {
           Flexible Training for Real Lives
         </p>
 
-        <h2 className="mt-8 max-w-3xl text-balance font-heading text-4xl font-black leading-[1.02] tracking-tight text-foreground md:text-6xl">
+        <h2 className="mt-8 max-w-2xl text-pretty font-heading text-4xl font-black leading-[1.12] tracking-[-0.02em] text-foreground md:text-6xl md:leading-[1.08]">
           Can&apos;t commit to a gym or travel to a set location? No problem.
         </h2>
 

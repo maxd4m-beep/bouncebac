@@ -15,6 +15,14 @@ const methods = [
     title: 'Cardio',
     text: 'Cardio is not just about burning calories — it\u2019s about supporting the cardiovascular system, improving endurance, and enhancing recovery. We use exercises designed to benefit heart health, energy, and overall performance.',
   },
+  {
+    title: 'Burpee Training',
+    text: 'Burpees build full-body strength, conditioning, coordination, and mental toughness in one efficient movement. Sessions scale the pace and variations to your fitness level while keeping technique and recovery at the center.',
+  },
+  {
+    title: 'CrossFit',
+    text: 'CrossFit-inspired training blends functional movements, strength work, and conditioning into focused workouts that challenge the whole body. Every session is adapted to your experience, goals, and safe movement quality.',
+  },
 ]
 
 const nutritionIncludes = [

@@ -119,10 +119,10 @@ export function SiteHeader() {
               (407) 489-7663
             </a>
             <a
-              href="mailto:bouncebackfitt@gmail.com"
+              href="mailto:bouncebackfittllc@gmail.com"
               className="block text-muted-foreground transition-colors hover:text-foreground"
             >
-              bouncebackfitt@gmail.com
+              bouncebackfittllc@gmail.com
             </a>
           </div>
           <ThemeToggle />

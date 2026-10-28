@@ -36,7 +36,7 @@ const offerings = [
       'Lean mass without sacrificing performance',
     ],
     featured: true,
-    cta: 'Enquire now',
+    cta: 'Inquire now',
   },
   {
     name: 'Extreme / HIIT',
@@ -50,7 +50,7 @@ const offerings = [
       'Recovery and safety built in',
     ],
     featured: false,
-    cta: 'Enquire now',
+    cta: 'Inquire now',
   },
   {
     name: 'Supersets & Cardio',
@@ -64,7 +64,7 @@ const offerings = [
       'Improved endurance and recovery',
     ],
     featured: false,
-    cta: 'Enquire now',
+    cta: 'Inquire now',
   },
   {
     name: 'Nutrition Coaching',
@@ -78,7 +78,7 @@ const offerings = [
       'Hydration, recovery, and sustainable habits',
     ],
     featured: false,
-    cta: 'Enquire now',
+    cta: 'Inquire now',
   },
   {
     name: 'Mobile Training',
@@ -92,7 +92,7 @@ const offerings = [
       'Open to clients outside Central Florida',
     ],
     featured: false,
-    cta: 'Enquire now',
+    cta: 'Inquire now',
   },
 ]
 
