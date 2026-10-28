@@ -39,7 +39,7 @@ export function StorySection() {
           className="mt-8 grid scroll-mt-24 items-center gap-6 rounded-2xl border border-border bg-card p-6 sm:gap-8 sm:p-8 md:grid-cols-[260px_1fr] md:p-10"
         >
           <img
-            src="/images/frederick.png"
+            src="/images/founder.jpg"
             alt="Frederick, owner and Master Trainer at BounceBackFiTT LLC"
             className="mx-auto aspect-[3/4] w-full max-w-[260px] rounded-xl object-cover md:mx-0 md:max-w-none"
           />
