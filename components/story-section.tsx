@@ -41,7 +41,7 @@ export function StorySection() {
           <img
             src="/images/founder.jpg"
             alt="Frederick, owner and Master Trainer at BounceBackFiTT LLC"
-            className="mx-auto aspect-[3/4] w-full max-w-[260px] rounded-xl object-cover md:mx-0 md:max-w-none"
+            className="mx-auto aspect-[9/16] w-full max-w-[280px] rounded-xl bg-muted object-contain object-center md:mx-0 md:max-w-none"
           />
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
