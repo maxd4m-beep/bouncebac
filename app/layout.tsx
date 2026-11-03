@@ -4,6 +4,7 @@ import { Inter, Archivo } from 'next/font/google'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { CartProvider } from '@/components/cart-context'
 import './globals.css'
 
 const inter = Inter({
@@ -62,10 +63,12 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <div className="gradient-backdrop" aria-hidden="true" />
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
+          <CartProvider>
+            <div className="gradient-backdrop" aria-hidden="true" />
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
+          </CartProvider>
         </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

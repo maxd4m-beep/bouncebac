@@ -1,9 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu, ShoppingBag, X } from 'lucide-react'
+import { useCart } from '@/components/cart-context'
+import { createTumblerCheckout } from '@/app/shop/actions'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { cn } from '@/lib/utils'
 
@@ -56,6 +58,16 @@ export function SiteHeader() {
   const isHome = pathname === '/'
   const activeSection = useActiveSection(isHome)
   const [open, setOpen] = useState(false)
+  const [cartOpen, setCartOpen] = useState(false)
+  const [isPending, startTransition] = useTransition()
+  const { cart, cartCount, cartTotal, removeItem } = useCart()
+
+  function checkout() {
+    startTransition(async () => {
+      const url = await createTumblerCheckout(cart)
+      window.location.assign(url)
+    })
+  }
 
   function isActive(link: NavLink) {
     if (link.section) return isHome && activeSection === link.section
@@ -124,6 +136,21 @@ export function SiteHeader() {
             >
               bouncebackfittllc@gmail.com
             </a>
+          </div>
+          <div className="relative">
+            <button type="button" onClick={() => setCartOpen((value) => !value)} aria-expanded={cartOpen} aria-label={`Open cart with ${cartCount} items`} className="inline-flex size-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-card">
+              <ShoppingBag className="size-4" />
+              {cartCount > 0 && <span className="absolute -right-1 -top-1 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] font-bold leading-4 text-primary-foreground">{cartCount}</span>}
+            </button>
+            {cartOpen && (
+              <div className="absolute right-0 top-12 z-50 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-border pb-3"><h3 className="font-heading text-base font-bold text-foreground">Your cart</h3><span className="text-sm font-bold text-foreground">${cartTotal.toFixed(2)}</span></div>
+                {cart.length === 0 ? <p className="py-4 text-sm text-muted-foreground">Your cart is empty.</p> : <div className="space-y-3 pt-3">
+                  {cart.map((item) => <div key={item.color} className="flex items-center justify-between gap-4 text-sm"><span className="text-foreground">{item.color} tumbler <span className="text-muted-foreground">× {item.quantity}</span></span><button type="button" onClick={() => removeItem(item.color)} className="text-xs font-semibold text-muted-foreground hover:text-primary">Remove</button></div>)}
+                  <button type="button" onClick={checkout} disabled={isPending} className="inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:opacity-70">{isPending ? 'Opening checkout…' : `Checkout · $${cartTotal.toFixed(2)}`}</button>
+                </div>}
+              </div>
+            )}
           </div>
           <ThemeToggle />
           <button

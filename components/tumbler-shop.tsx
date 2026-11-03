@@ -1,67 +1,20 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState } from 'react'
 import { Minus, Plus, ShoppingBag } from 'lucide-react'
 import { TUMBLER_COLORS } from '@/lib/products'
-import { createTumblerCheckout } from '@/app/shop/actions'
+import { useCart } from '@/components/cart-context'
 
 export function TumblerShop() {
   const [selectedColor, setSelectedColor] = useState(TUMBLER_COLORS[0])
   const [quantity, setQuantity] = useState(1)
-  const [cart, setCart] = useState<{ color: string; quantity: number }[]>([])
-  const [isCartOpen, setIsCartOpen] = useState(false)
-  const [isPending, startTransition] = useTransition()
-  const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
-  const cartTotal = cartCount * 25
+  const { addItem } = useCart()
 
   function addToCart() {
-    setCart((items) => {
-      const existing = items.find((item) => item.color === selectedColor.name)
-      if (existing) return items.map((item) => item.color === selectedColor.name ? { ...item, quantity: Math.min(10, item.quantity + quantity) } : item)
-      return [...items, { color: selectedColor.name, quantity }]
-    })
-    setIsCartOpen(true)
-  }
-
-  function checkout() {
-    startTransition(async () => {
-      const url = await createTumblerCheckout(cart)
-      window.location.assign(url)
-    })
+    addItem(selectedColor.name, quantity)
   }
 
   return (
-    <>
-      <div className="fixed right-4 top-24 z-40 sm:right-6" aria-live="polite">
-        <button type="button" onClick={() => setIsCartOpen((open) => !open)} aria-expanded={isCartOpen} aria-label={`Open cart with ${cartCount} items`} className="poppy-button inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-bold text-foreground shadow-lg">
-          <ShoppingBag className="size-4 text-primary" />
-          <span className="hidden sm:inline">Cart</span>
-          <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">{cartCount}</span>
-        </button>
-        {isCartOpen && (
-          <div className="absolute right-0 mt-3 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-border pb-3">
-              <h3 className="font-heading text-base font-bold text-foreground">Your cart</h3>
-              <span className="text-sm font-bold text-foreground">${cartTotal.toFixed(2)}</span>
-            </div>
-            {cart.length === 0 ? (
-              <p className="py-4 text-sm text-muted-foreground">Your cart is empty.</p>
-            ) : (
-              <div className="space-y-3 pt-3">
-                {cart.map((item) => (
-                  <div key={item.color} className="flex items-center justify-between gap-4 text-sm">
-                    <span className="text-foreground">{item.color} tumbler <span className="text-muted-foreground">× {item.quantity}</span></span>
-                    <button type="button" onClick={() => setCart((items) => items.filter((cartItem) => cartItem.color !== item.color))} className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Remove</button>
-                  </div>
-                ))}
-                <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-2 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
-                  {isPending ? 'Opening checkout…' : `Checkout · $${cartTotal.toFixed(2)}`}
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
       <section className="mt-20 border-t border-border pt-16 md:mt-28 md:pt-20" aria-labelledby="tumbler-cups-heading">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">BounceBackFiTT LLC merch</p>
@@ -127,6 +80,5 @@ export function TumblerShop() {
         </div>
       </div>
       </section>
-    </>
   )
 }
