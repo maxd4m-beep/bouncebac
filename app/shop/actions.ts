@@ -4,13 +4,22 @@ import { headers } from 'next/headers'
 import { stripe } from '@/lib/stripe'
 import { PRODUCTS, TUMBLER_COLORS } from '@/lib/products'
 
-export async function createTumblerCheckout(color: string, quantity: number) {
-  const product = PRODUCTS[0]
-  const selectedColor = TUMBLER_COLORS.find((item) => item.name === color)
-  const safeQuantity = Number.isInteger(quantity) && quantity > 0 && quantity <= 10 ? quantity : 0
+interface CartItem {
+  color: string
+  quantity: number
+}
 
-  if (!selectedColor || !safeQuantity) {
-    throw new Error('Invalid tumbler selection')
+export async function createTumblerCheckout(items: CartItem[]) {
+  const product = PRODUCTS[0]
+  const safeItems = items
+    .map((item) => ({
+      color: TUMBLER_COLORS.find((color) => color.name === item.color),
+      quantity: Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 10 ? item.quantity : 0,
+    }))
+    .filter((item) => item.color && item.quantity)
+
+  if (!safeItems.length || safeItems.length > TUMBLER_COLORS.length) {
+    throw new Error('Invalid cart')
   }
 
   const requestHeaders = await headers()
@@ -18,19 +27,17 @@ export async function createTumblerCheckout(color: string, quantity: number) {
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
     ui_mode: 'hosted_page',
-    line_items: [
-      {
-        price_data: {
-          currency: 'usd',
-          unit_amount: product.priceInCents,
-          product_data: {
-            name: `${product.name} — ${selectedColor.name}`,
-            description: product.description,
-          },
+    line_items: safeItems.map(({ color, quantity }) => ({
+      price_data: {
+        currency: 'usd',
+        unit_amount: product.priceInCents,
+        product_data: {
+          name: `${product.name} — ${color!.name}`,
+          description: product.description,
         },
-        quantity: safeQuantity,
       },
-    ],
+      quantity,
+    })),
     success_url: `${origin}/shop?success=true`,
     cancel_url: `${origin}/shop?canceled=true`,
   })

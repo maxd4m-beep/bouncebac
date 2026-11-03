@@ -8,11 +8,24 @@ import { createTumblerCheckout } from '@/app/shop/actions'
 export function TumblerShop() {
   const [selectedColor, setSelectedColor] = useState(TUMBLER_COLORS[0])
   const [quantity, setQuantity] = useState(1)
+  const [cart, setCart] = useState<{ color: string; quantity: number }[]>([])
+  const [isCartOpen, setIsCartOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
+  const cartTotal = cartCount * 25
+
+  function addToCart() {
+    setCart((items) => {
+      const existing = items.find((item) => item.color === selectedColor.name)
+      if (existing) return items.map((item) => item.color === selectedColor.name ? { ...item, quantity: Math.min(10, item.quantity + quantity) } : item)
+      return [...items, { color: selectedColor.name, quantity }]
+    })
+    setIsCartOpen(true)
+  }
 
   function checkout() {
     startTransition(async () => {
-      const url = await createTumblerCheckout(selectedColor.name, quantity)
+      const url = await createTumblerCheckout(cart)
       window.location.assign(url)
     })
   }
@@ -75,12 +88,38 @@ export function TumblerShop() {
             </div>
           </div>
 
-          <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
+          <button type="button" onClick={addToCart} className="poppy-button mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground">
             <ShoppingBag className="size-4" />
-            {isPending ? 'Opening checkout…' : 'Buy now'}
+            Add to cart
           </button>
-          <p className="mt-3 text-center text-xs text-muted-foreground">Secure checkout powered by Stripe</p>
+          <p className="mt-3 text-center text-xs text-muted-foreground">$25 each · secure checkout powered by Stripe</p>
         </div>
+      </div>
+
+      <div className="mx-auto mt-5 max-w-5xl rounded-2xl border border-border bg-card/70 p-4 sm:p-5">
+        <button type="button" onClick={() => setIsCartOpen((open) => !open)} aria-expanded={isCartOpen} className="flex w-full items-center justify-between gap-4 text-left">
+          <span className="flex items-center gap-3 text-sm font-bold text-foreground"><ShoppingBag className="size-4 text-primary" /> Your cart <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs text-primary">{cartCount}</span></span>
+          <span className="text-sm font-bold text-foreground">${cartTotal.toFixed(2)}</span>
+        </button>
+        {isCartOpen && (
+          <div className="mt-4 border-t border-border pt-4">
+            {cart.length === 0 ? (
+              <p className="py-2 text-sm text-muted-foreground">Your cart is empty. Choose a color and add a tumbler.</p>
+            ) : (
+              <div className="space-y-3">
+                {cart.map((item) => (
+                  <div key={item.color} className="flex items-center justify-between gap-4 text-sm">
+                    <span className="text-foreground">{item.color} tumbler <span className="text-muted-foreground">× {item.quantity}</span></span>
+                    <button type="button" onClick={() => setCart((items) => items.filter((cartItem) => cartItem.color !== item.color))} className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Remove</button>
+                  </div>
+                ))}
+                <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-3 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
+                  {isPending ? 'Opening checkout…' : `Checkout · $${cartTotal.toFixed(2)}`}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )
