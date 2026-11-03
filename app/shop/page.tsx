@@ -9,6 +9,20 @@ export const metadata: Metadata = {
     'Mobile personal training and sports nutrition offerings from BounceBackFiTT LLC across Central Florida — from a free first consultation to muscle gain, high-intensity, and performance nutrition coaching.',
 }
 
+const tumblerCups = [
+  { name: 'Orange', image: '/images/tumbler-orange.png' },
+  { name: 'White', image: '/images/tumbler-white.png' },
+  { name: 'Black', image: '/images/tumbler-black.png' },
+  { name: 'Green', image: '/images/tumbler-green.png' },
+  { name: 'Red', image: '/images/tumbler-red.png' },
+  { name: 'Blue', image: '/images/tumbler-blue.png' },
+  { name: 'Pink', image: '/images/tumbler-pink.png' },
+  { name: 'Purple', image: '/images/tumbler-purple.png' },
+  { name: 'Navy', image: '/images/tumbler-navy.png' },
+  { name: 'Teal', image: '/images/tumbler-teal.png' },
+  { name: 'Gray', image: '/images/tumbler-gray.png' },
+]
+
 const offerings = [
   {
     name: 'Free Consultation',
@@ -155,6 +169,38 @@ export default function ShopPage() {
               </div>
             ))}
           </div>
+
+          <section className="mt-20 border-t border-border pt-16 md:mt-28 md:pt-20" aria-labelledby="tumbler-cups-heading">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">BounceBackFiTT LLC merch</p>
+              <h2 id="tumbler-cups-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+                Tumbler Cups
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Carry the BounceBackFiTT LLC mindset with you. Choose your favorite color and inquire about availability.
+              </p>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+              {tumblerCups.map((cup) => (
+                <article key={cup.name} className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl">
+                  <div className="aspect-[4/5] overflow-hidden bg-secondary/40 p-3 sm:p-5">
+                    <img
+                      src={cup.image}
+                      alt={`${cup.name} BounceBackFiTT LLC tumbler cup`}
+                      className="size-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-4">
+                    <h3 className="font-heading text-sm font-bold text-foreground sm:text-base">{cup.name}</h3>
+                    <Link href="/contact" className="text-xs font-semibold text-primary underline-offset-4 hover:underline">
+                      Inquire
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <p className="mt-10 text-center text-sm leading-relaxed text-muted-foreground">
             Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put
