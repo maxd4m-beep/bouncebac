@@ -31,7 +31,38 @@ export function TumblerShop() {
   }
 
   return (
-    <section className="mt-20 border-t border-border pt-16 md:mt-28 md:pt-20" aria-labelledby="tumbler-cups-heading">
+    <>
+      <div className="fixed right-4 top-24 z-40 sm:right-6" aria-live="polite">
+        <button type="button" onClick={() => setIsCartOpen((open) => !open)} aria-expanded={isCartOpen} aria-label={`Open cart with ${cartCount} items`} className="poppy-button inline-flex h-12 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-bold text-foreground shadow-lg">
+          <ShoppingBag className="size-4 text-primary" />
+          <span className="hidden sm:inline">Cart</span>
+          <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">{cartCount}</span>
+        </button>
+        {isCartOpen && (
+          <div className="absolute right-0 mt-3 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-border pb-3">
+              <h3 className="font-heading text-base font-bold text-foreground">Your cart</h3>
+              <span className="text-sm font-bold text-foreground">${cartTotal.toFixed(2)}</span>
+            </div>
+            {cart.length === 0 ? (
+              <p className="py-4 text-sm text-muted-foreground">Your cart is empty.</p>
+            ) : (
+              <div className="space-y-3 pt-3">
+                {cart.map((item) => (
+                  <div key={item.color} className="flex items-center justify-between gap-4 text-sm">
+                    <span className="text-foreground">{item.color} tumbler <span className="text-muted-foreground">× {item.quantity}</span></span>
+                    <button type="button" onClick={() => setCart((items) => items.filter((cartItem) => cartItem.color !== item.color))} className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Remove</button>
+                  </div>
+                ))}
+                <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-2 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
+                  {isPending ? 'Opening checkout…' : `Checkout · $${cartTotal.toFixed(2)}`}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      <section className="mt-20 border-t border-border pt-16 md:mt-28 md:pt-20" aria-labelledby="tumbler-cups-heading">
       <div className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">BounceBackFiTT LLC merch</p>
         <h2 id="tumbler-cups-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">
@@ -95,32 +126,7 @@ export function TumblerShop() {
           <p className="mt-3 text-center text-xs text-muted-foreground">$25 each · secure checkout powered by Stripe</p>
         </div>
       </div>
-
-      <div className="mx-auto mt-5 max-w-5xl rounded-2xl border border-border bg-card/70 p-4 sm:p-5">
-        <button type="button" onClick={() => setIsCartOpen((open) => !open)} aria-expanded={isCartOpen} className="flex w-full items-center justify-between gap-4 text-left">
-          <span className="flex items-center gap-3 text-sm font-bold text-foreground"><ShoppingBag className="size-4 text-primary" /> Your cart <span className="rounded-full bg-primary/15 px-2 py-0.5 text-xs text-primary">{cartCount}</span></span>
-          <span className="text-sm font-bold text-foreground">${cartTotal.toFixed(2)}</span>
-        </button>
-        {isCartOpen && (
-          <div className="mt-4 border-t border-border pt-4">
-            {cart.length === 0 ? (
-              <p className="py-2 text-sm text-muted-foreground">Your cart is empty. Choose a color and add a tumbler.</p>
-            ) : (
-              <div className="space-y-3">
-                {cart.map((item) => (
-                  <div key={item.color} className="flex items-center justify-between gap-4 text-sm">
-                    <span className="text-foreground">{item.color} tumbler <span className="text-muted-foreground">× {item.quantity}</span></span>
-                    <button type="button" onClick={() => setCart((items) => items.filter((cartItem) => cartItem.color !== item.color))} className="text-xs font-semibold text-muted-foreground underline-offset-4 hover:text-primary hover:underline">Remove</button>
-                  </div>
-                ))}
-                <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-3 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
-                  {isPending ? 'Opening checkout…' : `Checkout · $${cartTotal.toFixed(2)}`}
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    </section>
+      </section>
+    </>
   )
 }
