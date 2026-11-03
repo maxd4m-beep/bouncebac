@@ -1,0 +1,87 @@
+'use client'
+
+import { useState, useTransition } from 'react'
+import { Minus, Plus, ShoppingBag } from 'lucide-react'
+import { TUMBLER_COLORS } from '@/lib/products'
+import { createTumblerCheckout } from '@/app/shop/actions'
+
+export function TumblerShop() {
+  const [selectedColor, setSelectedColor] = useState(TUMBLER_COLORS[0])
+  const [quantity, setQuantity] = useState(1)
+  const [isPending, startTransition] = useTransition()
+
+  function checkout() {
+    startTransition(async () => {
+      const url = await createTumblerCheckout(selectedColor.name, quantity)
+      window.location.assign(url)
+    })
+  }
+
+  return (
+    <section className="mt-20 border-t border-border pt-16 md:mt-28 md:pt-20" aria-labelledby="tumbler-cups-heading">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">BounceBackFiTT LLC merch</p>
+        <h2 id="tumbler-cups-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+          Tumbler Cups
+        </h2>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+          Pick a color, grab your cup, and carry the BounceBackFiTT LLC mindset with you.
+        </p>
+      </div>
+
+      <div className="mx-auto mt-10 grid max-w-5xl gap-8 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] md:items-center md:gap-12">
+        <div className="group relative overflow-hidden rounded-2xl bg-secondary/40 p-6 sm:p-10">
+          <img
+            src={selectedColor.image}
+            alt={`${selectedColor.name} BounceBackFiTT LLC tumbler cup`}
+            className="mx-auto aspect-[4/5] max-h-[520px] w-full object-contain transition-all duration-500 group-hover:scale-105"
+          />
+          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-background/80 px-3 py-1 text-xs font-semibold text-foreground backdrop-blur-sm">
+            {selectedColor.name}
+          </span>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Available now</p>
+          <h3 className="mt-2 font-heading text-2xl font-black text-foreground">BounceBackFiTT LLC Tumbler Cup</h3>
+          <p className="mt-4 text-3xl font-black text-foreground">$25.00 <span className="text-sm font-medium text-muted-foreground">each</span></p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Insulated, handled, and finished with the BounceBackFiTT LLC logo.</p>
+
+          <div className="mt-7">
+            <p className="text-sm font-semibold text-foreground">Color: <span className="font-normal text-muted-foreground">{selectedColor.name}</span></p>
+            <div className="mt-3 grid grid-cols-6 gap-2" aria-label="Choose tumbler color">
+              {TUMBLER_COLORS.map((color) => (
+                <button
+                  key={color.name}
+                  type="button"
+                  title={color.name}
+                  aria-label={`Choose ${color.name}`}
+                  aria-pressed={selectedColor.name === color.name}
+                  onClick={() => setSelectedColor(color)}
+                  className={`aspect-square overflow-hidden rounded-lg border-2 bg-secondary/50 p-0.5 transition-all hover:-translate-y-1 hover:border-primary ${selectedColor.name === color.name ? 'border-primary ring-2 ring-primary/25' : 'border-border'}`}
+                >
+                  <img src={color.image} alt="" className="size-full object-contain" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-center justify-between rounded-full border border-border px-2 py-1.5">
+            <span className="pl-3 text-sm font-medium text-muted-foreground">Quantity</span>
+            <div className="flex items-center gap-3">
+              <button type="button" aria-label="Decrease quantity" disabled={quantity === 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))} className="rounded-full p-2 text-foreground transition-colors hover:bg-secondary disabled:opacity-40"><Minus className="size-4" /></button>
+              <span className="min-w-4 text-center text-sm font-bold text-foreground">{quantity}</span>
+              <button type="button" aria-label="Increase quantity" disabled={quantity === 10} onClick={() => setQuantity((value) => Math.min(10, value + 1))} className="rounded-full p-2 text-foreground transition-colors hover:bg-secondary disabled:opacity-40"><Plus className="size-4" /></button>
+            </div>
+          </div>
+
+          <button type="button" onClick={checkout} disabled={isPending} className="poppy-button mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
+            <ShoppingBag className="size-4" />
+            {isPending ? 'Opening checkout…' : 'Buy now'}
+          </button>
+          <p className="mt-3 text-center text-xs text-muted-foreground">Secure checkout powered by Stripe</p>
+        </div>
+      </div>
+    </section>
+  )
+}
