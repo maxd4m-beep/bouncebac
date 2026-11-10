@@ -32,6 +32,13 @@ export const HAT_COLORS = [
   { name: 'White & Red', image: '/images/hat-white-red.png' },
 ]
 
+export const ADULT_SHIRT_COLORS = [
+  { name: 'Black', front: '/images/adult-shirt-black-front.png', back: '/images/adult-shirt-black-back.png' },
+  { name: 'Pink', front: '/images/adult-shirt-pink-front.png', back: '/images/adult-shirt-pink-back.png' },
+  { name: 'White', front: '/images/adult-shirt-white-front.png', back: '/images/adult-shirt-white-back.png' },
+  { name: 'Red', front: '/images/adult-shirt-red-front.png', back: '/images/adult-shirt-red-back.png' },
+]
+
 export const KIDS_SHIRT_COLORS = [
   { name: 'Red', front: '/images/kids-shirt-red-front.png', back: '/images/kids-shirt-red-back.png' },
   { name: 'Pink', front: '/images/kids-shirt-pink-front.png', back: '/images/kids-shirt-pink-back.png' },
@@ -58,5 +65,12 @@ export const PRODUCTS: Product[] = [
     description: 'Soft kids’ T-shirt with BounceBackFiTT LLC front and back graphics.',
     priceInCents: 2000,
     images: KIDS_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
+  },
+  {
+    id: 'bouncebackfitt-adult-shirt',
+    name: 'BounceBackFiTT LLC Adult Shirt',
+    description: 'Adult T-shirt with BounceBackFiTT LLC front and back graphics.',
+    priceInCents: 2500,
+    images: ADULT_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
   },
 ]
