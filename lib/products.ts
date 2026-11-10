@@ -32,6 +32,11 @@ export const HAT_COLORS = [
   { name: 'White & Red', image: '/images/hat-white-red.png' },
 ]
 
+export const KIDS_SHIRT_COLORS = [
+  { name: 'Red', front: '/images/kids-shirt-red-front.png', back: '/images/kids-shirt-red-back.png' },
+  { name: 'Pink', front: '/images/kids-shirt-pink-front.png', back: '/images/kids-shirt-pink-back.png' },
+]
+
 export const PRODUCTS: Product[] = [
   {
     id: 'bouncebackfitt-tumbler-cup',
@@ -46,5 +51,12 @@ export const PRODUCTS: Product[] = [
     description: 'Structured snapback hat with an embroidered BounceBackFiTT LLC patch.',
     priceInCents: 2500,
     images: HAT_COLORS.map(({ image }) => image),
+  },
+  {
+    id: 'bouncebackfitt-kids-shirt',
+    name: 'BounceBackFiTT LLC Kids Shirt',
+    description: 'Soft kids’ T-shirt with BounceBackFiTT LLC front and back graphics.',
+    priceInCents: 2000,
+    images: KIDS_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
   },
 ]

@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { TumblerShop } from '@/components/tumbler-shop'
 import { HatShop } from '@/components/hat-shop'
+import { KidsShirtShop } from '@/components/kids-shirt-shop'
 
 export const metadata: Metadata = {
   title: 'Shop — BounceBackFiTT LLC',
@@ -160,6 +161,7 @@ export default function ShopPage() {
 
           <TumblerShop />
           <HatShop />
+          <KidsShirtShop />
 
           <p className="mt-10 text-center text-sm leading-relaxed text-muted-foreground">
             Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put
