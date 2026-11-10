@@ -11,7 +11,7 @@ export function TumblerShop() {
   const { addItem } = useCart()
 
   function addToCart() {
-    addItem(selectedColor.name, quantity)
+    addItem('bouncebackfitt-tumbler-cup', 'BounceBackFiTT LLC Tumbler Cup', selectedColor.name, quantity)
   }
 
   return (

@@ -2,14 +2,14 @@
 
 import { createContext, useContext, useMemo, useState } from 'react'
 
-type CartItem = { color: string; quantity: number }
+export type CartItem = { productId: string; productName: string; color: string; quantity: number }
 
 type CartContextValue = {
   cart: CartItem[]
   cartCount: number
   cartTotal: number
-  addItem: (color: string, quantity: number) => void
-  removeItem: (color: string) => void
+  addItem: (productId: string, productName: string, color: string, quantity: number) => void
+  removeItem: (productId: string, color: string) => void
   clearCart: () => void
 }
 
@@ -21,12 +21,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     cart,
     cartCount: cart.reduce((total, item) => total + item.quantity, 0),
     cartTotal: cart.reduce((total, item) => total + item.quantity, 0) * 25,
-    addItem: (color: string, quantity: number) => setCart((items) => {
-      const existing = items.find((item) => item.color === color)
-      if (existing) return items.map((item) => item.color === color ? { ...item, quantity: Math.min(10, item.quantity + quantity) } : item)
-      return [...items, { color, quantity }]
+    addItem: (productId: string, productName: string, color: string, quantity: number) => setCart((items) => {
+      const existing = items.find((item) => item.productId === productId && item.color === color)
+      if (existing) return items.map((item) => item.productId === productId && item.color === color ? { ...item, quantity: Math.min(10, item.quantity + quantity) } : item)
+      return [...items, { productId, productName, color, quantity }]
     }),
-    removeItem: (color: string) => setCart((items) => items.filter((item) => item.color !== color)),
+    removeItem: (productId: string, color: string) => setCart((items) => items.filter((item) => !(item.productId === productId && item.color === color))),
     clearCart: () => setCart([]),
   }), [cart])
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>

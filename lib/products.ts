@@ -20,6 +20,18 @@ export const TUMBLER_COLORS = [
   { name: 'Gray', image: '/images/tumbler-gray.png' },
 ]
 
+export const HAT_COLORS = [
+  { name: 'Black & Cream', image: '/images/hat-black-cream.png' },
+  { name: 'Cream & Black', image: '/images/hat-cream-black.png' },
+  { name: 'Black & Red', image: '/images/hat-black-red.png' },
+  { name: 'Slate Blue', image: '/images/hat-slate.png' },
+  { name: 'Charcoal', image: '/images/hat-charcoal.png' },
+  { name: 'Camo', image: '/images/hat-camo.png' },
+  { name: 'Pink', image: '/images/hat-pink.png' },
+  { name: 'Red', image: '/images/hat-red.png' },
+  { name: 'White & Red', image: '/images/hat-white-red.png' },
+]
+
 export const PRODUCTS: Product[] = [
   {
     id: 'bouncebackfitt-tumbler-cup',
@@ -27,5 +39,12 @@ export const PRODUCTS: Product[] = [
     description: 'Insulated handled tumbler cup with the BounceBackFiTT LLC logo. Choose your color on the shop page.',
     priceInCents: 2500,
     images: TUMBLER_COLORS.map(({ image }) => image),
+  },
+  {
+    id: 'bouncebackfitt-snapback-hat',
+    name: 'BounceBackFiTT LLC Snapback Hat',
+    description: 'Structured snapback hat with an embroidered BounceBackFiTT LLC patch.',
+    priceInCents: 2500,
+    images: HAT_COLORS.map(({ image }) => image),
   },
 ]
