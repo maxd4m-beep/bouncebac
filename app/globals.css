@@ -132,14 +132,14 @@
 
   /* Soft red glow used on feature panels */
   .scroll-reveal {
-    opacity: 0;
-    transform: translateY(28px) scale(0.985);
-    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity: 1;
+    transform: none;
+    transition: opacity 220ms ease-out;
   }
 
   .scroll-reveal.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 
   .poppy-button {

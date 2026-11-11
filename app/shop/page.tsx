@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { MerchShop } from '@/components/merch-shop'
+import { ShopCategoryTabs } from '@/components/shop-category-tabs'
 
 export const metadata: Metadata = {
   title: 'Shop — BounceBackFiTT LLC',
   description:
-    'Shop BounceBackFiTT LLC apparel and accessories, including shirts, hoodies, hats, tumblers, and drawstring backpacks. Explore personal training and nutrition coaching in Central Florida.',
+    'Explore personalized training and nutrition coaching from BounceBackFiTT LLC, then shop branded shirts, hoodies, hats, tumblers, and drawstring backpacks.',
 }
 
 const offerings = [
@@ -102,36 +103,24 @@ export default function ShopPage() {
     <>
       <PageHero
         eyebrow="BounceBackFiTT LLC Shop"
-        title="Gear up. Get stronger."
-        description="Shop branded gear for your everyday hustle, then explore personalized training and nutrition built around your life."
+        title="Train with purpose. Gear up."
+        description="Start with coaching built around your goals, or browse the BounceBackFiTT collection of everyday training gear."
       />
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-28">
-        <nav aria-label="Shop categories" className="mb-14 flex flex-wrap gap-3 border-b border-border pb-8">
-          <a href="#merchandise" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90">Shop merch</a>
-          <a href="#training" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:bg-card">Training & nutrition</a>
-        </nav>
+        <ShopCategoryTabs />
 
-        <section id="merchandise" aria-labelledby="merchandise-heading" className="scroll-mt-28">
-          <div className="mb-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Wear the comeback</p>
-            <h2 id="merchandise-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Clothing & accessories</h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">Browse BounceBackFiTT gear. Choose your color, add it to your cart, and check out securely.</p>
-          </div>
-          <MerchShop />
-        </section>
-
-        <section id="training" aria-labelledby="training-heading" className="mt-24 scroll-mt-28 border-t border-border pt-16 md:mt-32 md:pt-20">
+        <section id="training" aria-labelledby="training-heading" className="scroll-mt-40 pt-8">
           <div className="mb-10 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Personalized coaching</p>
             <h2 id="training-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Training & nutrition</h2>
-            <p className="mt-3 text-base leading-relaxed text-muted-foreground">Every offering is tailored to your goals, schedule, and life. Start with a free consultation, then we’ll build a plan that works for you.</p>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">Every offering is tailored to your goals, schedule, and life. Start with a free consultation, then we&apos;ll build a plan that works for you.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {offerings.map((item) => (
               <article
                 key={item.name}
-                className={`flex flex-col rounded-2xl border p-7 transition-all hover:-translate-y-1 ${
+                className={`flex flex-col rounded-2xl border p-7 transition-colors duration-200 ${
                   item.featured
                     ? 'border-primary/50 bg-card ring-1 ring-primary/30'
                     : 'border-border bg-card hover:border-primary/40'
@@ -160,6 +149,15 @@ export default function ShopPage() {
             ))}
           </div>
           <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put together the right package for you.</p>
+        </section>
+
+        <section id="merchandise" aria-labelledby="merchandise-heading" className="mt-20 scroll-mt-40 border-t border-border pt-16 md:mt-28 md:pt-20">
+          <div className="mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Wear the comeback</p>
+            <h2 id="merchandise-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Clothing & accessories</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">Browse BounceBackFiTT gear. Choose your color, add it to your cart, and check out securely.</p>
+          </div>
+          <MerchShop />
         </section>
       </section>
     </>
