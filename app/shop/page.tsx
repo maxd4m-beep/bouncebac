@@ -2,17 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
-import { TumblerShop } from '@/components/tumbler-shop'
-import { HatShop } from '@/components/hat-shop'
-import { KidsShirtShop } from '@/components/kids-shirt-shop'
-import { AdultShirtShop } from '@/components/adult-shirt-shop'
-import { HoodieShop } from '@/components/hoodie-shop'
-import { DrawstringShop } from '@/components/drawstring-shop'
+import { MerchShop } from '@/components/merch-shop'
 
 export const metadata: Metadata = {
   title: 'Shop — BounceBackFiTT LLC',
   description:
-    'Mobile personal training and sports nutrition offerings from BounceBackFiTT LLC across Central Florida — from a free first consultation to muscle gain, high-intensity, and performance nutrition coaching.',
+    'Shop BounceBackFiTT LLC apparel and accessories, including shirts, hoodies, hats, tumblers, and drawstring backpacks. Explore personal training and nutrition coaching in Central Florida.',
 }
 
 const offerings = [
@@ -123,12 +118,7 @@ export default function ShopPage() {
             <h2 id="merchandise-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Clothing & accessories</h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">Browse BounceBackFiTT gear. Choose your color, add it to your cart, and check out securely.</p>
           </div>
-          <TumblerShop />
-          <HatShop />
-          <KidsShirtShop />
-          <AdultShirtShop />
-          <HoodieShop />
-          <DrawstringShop />
+          <MerchShop />
         </section>
 
         <section id="training" aria-labelledby="training-heading" className="mt-24 scroll-mt-28 border-t border-border pt-16 md:mt-32 md:pt-20">

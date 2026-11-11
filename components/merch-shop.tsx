@@ -1,0 +1,134 @@
+'use client'
+
+import { useState } from 'react'
+import { ArrowUpRight, ShoppingBag } from 'lucide-react'
+import {
+  ADULT_SHIRT_COLORS,
+  DRAWSTRING_BAG_COLORS,
+  HAT_COLORS,
+  HOODIE_COLORS,
+  KIDS_SHIRT_COLORS,
+  TUMBLER_COLORS,
+} from '@/lib/products'
+import { useCart } from '@/components/cart-context'
+
+type MerchProduct = {
+  id: string
+  name: string
+  price: number
+  description: string
+  colors: { name: string; front: string; back?: string }[]
+  views?: boolean
+}
+
+const products: MerchProduct[] = [
+  {
+    id: 'bouncebackfitt-tumbler-cup',
+    name: 'Tumbler Cups',
+    price: 25,
+    description: 'Insulated handled cup with the BounceBackFiTT logo.',
+    colors: TUMBLER_COLORS.map((color) => ({ name: color.name, front: color.image })),
+  },
+  {
+    id: 'bouncebackfitt-snapback-hat',
+    name: 'Snapback Hats',
+    price: 25,
+    description: 'Structured snapback with an embroidered logo patch.',
+    colors: HAT_COLORS.map((color) => ({ name: color.name, front: color.image })),
+  },
+  {
+    id: 'bouncebackfitt-adult-shirt',
+    name: 'Adult Shirts',
+    price: 25,
+    description: 'Classic tee with front and back BounceBackFiTT graphics.',
+    colors: ADULT_SHIRT_COLORS.map((color) => ({ name: color.name, front: color.front, back: color.back })),
+    views: true,
+  },
+  {
+    id: 'bouncebackfitt-kids-shirt',
+    name: 'Kids’ Shirts',
+    price: 20,
+    description: 'Comfortable kids’ tee with bold front and back prints.',
+    colors: KIDS_SHIRT_COLORS.map((color) => ({ name: color.name, front: color.front, back: color.back })),
+    views: true,
+  },
+  {
+    id: 'bouncebackfitt-hoodie',
+    name: 'Hoodies',
+    price: 45,
+    description: 'Cozy pullover with chest logo and branded sleeve graphics.',
+    colors: HOODIE_COLORS.map((color) => ({ name: color.name, front: color.front, back: color.back })),
+    views: true,
+  },
+  {
+    id: 'bouncebackfitt-drawstring-backpack',
+    name: 'Drawstring Backpacks',
+    price: 15,
+    description: 'Lightweight cinch-top bag with durable black cords.',
+    colors: DRAWSTRING_BAG_COLORS.map((color) => ({ name: color.name, front: color.image })),
+  },
+]
+
+export function MerchShop() {
+  const { addItem } = useCart()
+  const [selections, setSelections] = useState<Record<string, { color: number; back: boolean }>>({})
+
+  function getSelection(id: string) {
+    return selections[id] ?? { color: 0, back: false }
+  }
+
+  function updateSelection(id: string, update: Partial<{ color: number; back: boolean }>) {
+    setSelections((current) => ({ [id]: { ...getSelection(id), ...update }, ...current }))
+  }
+
+  return (
+    <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {products.map((product) => {
+        const selection = getSelection(product.id)
+        const color = product.colors[selection.color] ?? product.colors[0]
+        const image = selection.back && color.back ? color.back : color.front
+
+        return (
+          <article key={product.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
+            <div className="relative aspect-[1.35/1] overflow-hidden bg-secondary/35 p-4 sm:p-5">
+              <img src={image} alt={`${color.name} ${product.name}${selection.back ? ', back' : ''}`} className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" />
+              <span className="absolute left-3 top-3 rounded-full border border-border/70 bg-background/85 px-2.5 py-1 text-[11px] font-semibold text-foreground backdrop-blur">{color.name}</span>
+              {product.views && (
+                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 rounded-full border border-border/70 bg-background/90 p-1 backdrop-blur" role="group" aria-label={`${product.name} image view`}>
+                  {(['front', 'back'] as const).map((view) => (
+                    <button key={view} type="button" onClick={() => updateSelection(product.id, { back: view === 'back' })} aria-pressed={selection.back === (view === 'back')} className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${selection.back === (view === 'back') ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex flex-1 flex-col p-4 sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="font-heading text-lg font-bold leading-tight text-foreground">{product.name}</h3>
+                  <p className="mt-1.5 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">{product.description}</p>
+                </div>
+                <p className="shrink-0 font-heading text-lg font-black text-foreground">${product.price}</p>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <div className="flex min-w-0 flex-wrap gap-1.5" aria-label={`Choose ${product.name} color`}>
+                  {product.colors.map((option, index) => (
+                    <button key={option.name} type="button" title={option.name} aria-label={`Choose ${option.name} ${product.name}`} aria-pressed={selection.color === index} onClick={() => updateSelection(product.id, { color: index })} className={`size-8 overflow-hidden rounded-lg border bg-secondary/50 p-0.5 transition-all hover:border-primary ${selection.color === index ? 'border-primary ring-2 ring-primary/25' : 'border-border'}`}>
+                      <img src={option.front} alt="" className="size-full object-contain" />
+                    </button>
+                  ))}
+                </div>
+                <span className="shrink-0 text-xs text-muted-foreground">{product.colors.length} colors</span>
+              </div>
+
+              <button type="button" onClick={() => addItem(product.id, `BounceBackFiTT LLC ${product.name.replace(/s$/, '')}`, color.name, 1)} className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <ShoppingBag className="size-4" /> Add to cart <ArrowUpRight className="ml-auto size-4 opacity-70" />
+              </button>
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
