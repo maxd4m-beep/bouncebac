@@ -32,6 +32,12 @@ export const HAT_COLORS = [
   { name: 'White & Red', image: '/images/hat-white-red.png' },
 ]
 
+export const HOODIE_COLORS = [
+  { name: 'Pink', front: '/images/hoodie-pink-front.png', back: '/images/hoodie-pink-back.png' },
+  { name: 'Red', front: '/images/hoodie-red-front.png', back: '/images/hoodie-red-back.png' },
+  { name: 'Black', front: '/images/hoodie-black-front.png', back: '/images/hoodie-black-back.png' },
+]
+
 export const ADULT_SHIRT_COLORS = [
   { name: 'Black', front: '/images/adult-shirt-black-front.png', back: '/images/adult-shirt-black-back.png' },
   { name: 'Pink', front: '/images/adult-shirt-pink-front.png', back: '/images/adult-shirt-pink-back.png' },
@@ -72,5 +78,12 @@ export const PRODUCTS: Product[] = [
     description: 'Adult T-shirt with BounceBackFiTT LLC front and back graphics.',
     priceInCents: 2500,
     images: ADULT_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
+  },
+  {
+    id: 'bouncebackfitt-hoodie',
+    name: 'BounceBackFiTT LLC Hoodie',
+    description: 'Cozy hoodie with BounceBackFiTT LLC chest logo and sleeve/back graphics.',
+    priceInCents: 4500,
+    images: HOODIE_COLORS.flatMap(({ front, back }) => [front, back]),
   },
 ]
