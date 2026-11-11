@@ -106,74 +106,71 @@ export default function ShopPage() {
   return (
     <>
       <PageHero
-        eyebrow="Train With BounceBackFiTT LLC"
-        title="Shop training & nutrition"
-        description="Every offering is personalized and mobile. Start with a free consultation, then we build the plan that fits your goals, schedule, and life."
+        eyebrow="BounceBackFiTT LLC Shop"
+        title="Gear up. Get stronger."
+        description="Shop branded gear for your everyday hustle, then explore personalized training and nutrition built around your life."
       />
 
-      <section className="scroll-mt-24">
-        <div className="mx-auto max-w-6xl px-6 pb-20 md:pb-28">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {offerings.map((item) => (
-              <div
-                key={item.name}
-                className={`flex flex-col rounded-2xl border p-8 transition-colors ${
-                  item.featured
-                    ? 'border-primary/50 bg-card ring-1 ring-primary/30'
-                    : 'border-border bg-card hover:border-primary/40'
-                }`}
-              >
-                {item.featured && (
-                  <span className="mb-5 inline-flex w-fit items-center rounded-full bg-primary/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                    Most popular
-                  </span>
-                )}
-                <h2 className="font-heading text-xl font-bold text-foreground">{item.name}</h2>
-                <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-heading text-3xl font-black tracking-tight text-foreground">
-                    {item.price}
-                  </span>
-                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                    {item.priceNote}
-                  </span>
-                </div>
-                <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {item.features.map((feature) => (
-                    <li key={feature} className="flex gap-3 text-sm leading-relaxed text-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className={`mt-8 inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors ${
-                    item.featured
-                      ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                      : 'border border-border text-foreground hover:bg-secondary hover:text-secondary-foreground'
-                  }`}
-                >
-                  {item.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
+      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-28">
+        <nav aria-label="Shop categories" className="mb-14 flex flex-wrap gap-3 border-b border-border pb-8">
+          <a href="#merchandise" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:-translate-y-0.5 hover:bg-primary/90">Shop merch</a>
+          <a href="#training" className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:bg-card">Training & nutrition</a>
+        </nav>
 
+        <section id="merchandise" aria-labelledby="merchandise-heading" className="scroll-mt-28">
+          <div className="mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Wear the comeback</p>
+            <h2 id="merchandise-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Clothing & accessories</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">Browse BounceBackFiTT gear. Choose your color, add it to your cart, and check out securely.</p>
+          </div>
           <TumblerShop />
           <HatShop />
           <KidsShirtShop />
           <AdultShirtShop />
           <HoodieShop />
           <DrawstringShop />
+        </section>
 
-          <p className="mt-10 text-center text-sm leading-relaxed text-muted-foreground">
-            Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put
-            together the right package for you.
-          </p>
-        </div>
+        <section id="training" aria-labelledby="training-heading" className="mt-24 scroll-mt-28 border-t border-border pt-16 md:mt-32 md:pt-20">
+          <div className="mb-10 max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Personalized coaching</p>
+            <h2 id="training-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Training & nutrition</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">Every offering is tailored to your goals, schedule, and life. Start with a free consultation, then we’ll build a plan that works for you.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {offerings.map((item) => (
+              <article
+                key={item.name}
+                className={`flex flex-col rounded-2xl border p-7 transition-all hover:-translate-y-1 ${
+                  item.featured
+                    ? 'border-primary/50 bg-card ring-1 ring-primary/30'
+                    : 'border-border bg-card hover:border-primary/40'
+                }`}
+              >
+                {item.featured && (
+                  <span className="mb-5 inline-flex w-fit items-center rounded-full bg-primary/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">Most popular</span>
+                )}
+                <h3 className="font-heading text-xl font-bold text-foreground">{item.name}</h3>
+                <div className="mt-4 flex items-baseline gap-2">
+                  <span className="font-heading text-3xl font-black tracking-tight text-foreground">{item.price}</span>
+                  <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{item.priceNote}</span>
+                </div>
+                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                <ul className="mt-6 space-y-3">
+                  {item.features.map((feature) => (
+                    <li key={feature} className="flex gap-3 text-sm leading-relaxed text-foreground">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />{feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/contact" className={`mt-8 inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold transition-colors ${item.featured ? 'bg-primary text-primary-foreground hover:bg-primary/90' : 'border border-border text-foreground hover:bg-secondary hover:text-secondary-foreground'}`}>
+                  {item.cta}
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put together the right package for you.</p>
+        </section>
       </section>
     </>
   )
