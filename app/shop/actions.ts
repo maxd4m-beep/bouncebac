@@ -2,13 +2,13 @@
 
 import { headers } from 'next/headers'
 import { stripe } from '@/lib/stripe'
-import { ADULT_SHIRT_COLORS, HAT_COLORS, HOODIE_COLORS, KIDS_SHIRT_COLORS, PRODUCTS, TUMBLER_COLORS } from '@/lib/products'
+import { ADULT_SHIRT_COLORS, DRAWSTRING_BAG_COLORS, HAT_COLORS, HOODIE_COLORS, KIDS_SHIRT_COLORS, PRODUCTS, TUMBLER_COLORS } from '@/lib/products'
 import type { CartItem } from '@/components/cart-context'
 
 export async function createTumblerCheckout(items: CartItem[]) {
   const safeItems = items.map((item) => {
     const product = PRODUCTS.find((entry) => entry.id === item.productId)
-    const colors = item.productId === 'bouncebackfitt-snapback-hat' ? HAT_COLORS : item.productId === 'bouncebackfitt-kids-shirt' ? KIDS_SHIRT_COLORS : item.productId === 'bouncebackfitt-adult-shirt' ? ADULT_SHIRT_COLORS : item.productId === 'bouncebackfitt-hoodie' ? HOODIE_COLORS : TUMBLER_COLORS
+    const colors = item.productId === 'bouncebackfitt-snapback-hat' ? HAT_COLORS : item.productId === 'bouncebackfitt-kids-shirt' ? KIDS_SHIRT_COLORS : item.productId === 'bouncebackfitt-adult-shirt' ? ADULT_SHIRT_COLORS : item.productId === 'bouncebackfitt-hoodie' ? HOODIE_COLORS : item.productId === 'bouncebackfitt-drawstring-backpack' ? DRAWSTRING_BAG_COLORS : TUMBLER_COLORS
     return {
       product,
       color: colors.find((color) => color.name === item.color),

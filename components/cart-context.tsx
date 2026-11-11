@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo, useState } from 'react'
+import { PRODUCTS } from '@/lib/products'
 
 export type CartItem = { productId: string; productName: string; color: string; quantity: number }
 
@@ -20,7 +21,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(() => ({
     cart,
     cartCount: cart.reduce((total, item) => total + item.quantity, 0),
-    cartTotal: cart.reduce((total, item) => total + item.quantity, 0) * 25,
+    cartTotal: cart.reduce((total, item) => {
+      const product = PRODUCTS.find(({ id }) => id === item.productId)
+      return total + item.quantity * (product?.priceInCents ?? 0) / 100
+    }, 0),
     addItem: (productId: string, productName: string, color: string, quantity: number) => setCart((items) => {
       const existing = items.find((item) => item.productId === productId && item.color === color)
       if (existing) return items.map((item) => item.productId === productId && item.color === color ? { ...item, quantity: Math.min(10, item.quantity + quantity) } : item)

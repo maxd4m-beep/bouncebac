@@ -32,6 +32,12 @@ export const HAT_COLORS = [
   { name: 'White & Red', image: '/images/hat-white-red.png' },
 ]
 
+export const DRAWSTRING_BAG_COLORS = [
+  { name: 'Lavender', image: '/images/drawstring-lavender.png' },
+  { name: 'Cream', image: '/images/drawstring-cream.png' },
+  { name: 'Charcoal', image: '/images/drawstring-gray.png' },
+]
+
 export const HOODIE_COLORS = [
   { name: 'Pink', front: '/images/hoodie-pink-front.png', back: '/images/hoodie-pink-back.png' },
   { name: 'Red', front: '/images/hoodie-red-front.png', back: '/images/hoodie-red-back.png' },
@@ -85,5 +91,12 @@ export const PRODUCTS: Product[] = [
     description: 'Cozy hoodie with BounceBackFiTT LLC chest logo and sleeve/back graphics.',
     priceInCents: 4500,
     images: HOODIE_COLORS.flatMap(({ front, back }) => [front, back]),
+  },
+  {
+    id: 'bouncebackfitt-drawstring-backpack',
+    name: 'BounceBackFiTT LLC Drawstring Backpack',
+    description: 'Lightweight drawstring backpack with BounceBackFiTT LLC logo.',
+    priceInCents: 1500,
+    images: DRAWSTRING_BAG_COLORS.map(({ image }) => image),
   },
 ]

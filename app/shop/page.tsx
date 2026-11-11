@@ -7,6 +7,7 @@ import { HatShop } from '@/components/hat-shop'
 import { KidsShirtShop } from '@/components/kids-shirt-shop'
 import { AdultShirtShop } from '@/components/adult-shirt-shop'
 import { HoodieShop } from '@/components/hoodie-shop'
+import { DrawstringShop } from '@/components/drawstring-shop'
 
 export const metadata: Metadata = {
   title: 'Shop — BounceBackFiTT LLC',
@@ -166,6 +167,7 @@ export default function ShopPage() {
           <KidsShirtShop />
           <AdultShirtShop />
           <HoodieShop />
+          <DrawstringShop />
 
           <p className="mt-10 text-center text-sm leading-relaxed text-muted-foreground">
             Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put
