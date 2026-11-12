@@ -6,6 +6,52 @@ export interface Product {
   images?: string[]
 }
 
+export const COMBO_BUNDLES = [
+  {
+    id: 'combo-hat-shirt',
+    name: 'Hat + Adult Shirt (Front & Back)',
+    priceInCents: 4000,
+    regularPriceInCents: 4500,
+    includes: [
+      { productId: 'bouncebackfitt-snapback-hat', label: 'Hat' },
+      { productId: 'bouncebackfitt-adult-shirt', label: 'Adult shirt · front & back' },
+    ],
+  },
+  {
+    id: 'combo-hoodie-hat',
+    name: 'Hoodie + Hat',
+    priceInCents: 6000,
+    regularPriceInCents: 6500,
+    includes: [
+      { productId: 'bouncebackfitt-hoodie', label: 'Hoodie' },
+      { productId: 'bouncebackfitt-snapback-hat', label: 'Hat' },
+    ],
+  },
+  {
+    id: 'combo-tumbler-bag',
+    name: 'Stainless Steel Tumbler + Drawstring Bag',
+    priceInCents: 3000,
+    regularPriceInCents: 3200,
+    includes: [
+      { productId: 'bouncebackfitt-tumbler-cup', label: 'Stainless steel tumbler' },
+      { productId: 'bouncebackfitt-drawstring-backpack', label: 'Drawstring bag' },
+    ],
+  },
+  {
+    id: 'combo-everything',
+    name: 'Full Gear Bundle',
+    priceInCents: 8500,
+    regularPriceInCents: 12200,
+    includes: [
+      { productId: 'bouncebackfitt-snapback-hat', label: 'Hat' },
+      { productId: 'bouncebackfitt-hoodie', label: 'Hoodie' },
+      { productId: 'bouncebackfitt-adult-shirt', label: 'Adult shirt · front & back' },
+      { productId: 'bouncebackfitt-tumbler-cup', label: 'Stainless steel tumbler' },
+      { productId: 'bouncebackfitt-drawstring-backpack', label: 'Drawstring bag' },
+    ],
+  },
+] as const
+
 export const TUMBLER_COLORS = [
   { name: 'Orange', image: '/images/tumbler-orange.webp' },
   { name: 'White', image: '/images/tumbler-white.webp' },
@@ -68,22 +114,29 @@ export const PRODUCTS: Product[] = [
     id: 'bouncebackfitt-snapback-hat',
     name: 'BounceBackFiTT LLC Snapback Hat',
     description: 'Structured snapback hat with an embroidered BounceBackFiTT LLC patch.',
-    priceInCents: 2500,
+    priceInCents: 2000,
     images: HAT_COLORS.map(({ image }) => image),
   },
   {
     id: 'bouncebackfitt-kids-shirt',
     name: 'BounceBackFiTT LLC Kids Shirt',
     description: 'Soft kids’ T-shirt with BounceBackFiTT LLC front and back graphics.',
-    priceInCents: 2000,
+    priceInCents: 1500,
     images: KIDS_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
   },
   {
     id: 'bouncebackfitt-adult-shirt',
-    name: 'BounceBackFiTT LLC Adult Shirt',
+    name: 'BounceBackFiTT LLC Adult Shirt — Front & Back',
     description: 'Adult T-shirt with BounceBackFiTT LLC front and back graphics.',
     priceInCents: 2500,
     images: ADULT_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
+  },
+  {
+    id: 'bouncebackfitt-adult-shirt-front-only',
+    name: 'BounceBackFiTT LLC Adult Shirt — Front Only',
+    description: 'Adult T-shirt with the BounceBackFiTT LLC front design only.',
+    priceInCents: 2000,
+    images: ADULT_SHIRT_COLORS.map(({ front }) => front),
   },
   {
     id: 'bouncebackfitt-hoodie',
@@ -96,7 +149,13 @@ export const PRODUCTS: Product[] = [
     id: 'bouncebackfitt-drawstring-backpack',
     name: 'BounceBackFiTT LLC Drawstring Backpack',
     description: 'Lightweight drawstring backpack with BounceBackFiTT LLC logo.',
-    priceInCents: 1500,
+    priceInCents: 700,
     images: DRAWSTRING_BAG_COLORS.map(({ image }) => image),
   },
+  ...COMBO_BUNDLES.map((bundle) => ({
+    id: bundle.id,
+    name: `BounceBackFiTT LLC ${bundle.name}`,
+    description: `Bundle includes ${bundle.includes.map((item) => item.label).join(', ')}.`,
+    priceInCents: bundle.priceInCents,
+  })),
 ]
