@@ -21,6 +21,18 @@ type MerchProduct = {
   views?: boolean
 }
 
+const colorSwatches: Record<string, string> = {
+  Orange: '#f97316', White: '#f8fafc', Black: '#171717', Green: '#15803d',
+  Red: '#dc2626', Blue: '#2563eb', Pink: '#ec4899', Purple: '#7c3aed',
+  Navy: '#172554', Teal: '#0f766e', Gray: '#737373', Lavender: '#c4a1d8',
+  Cream: '#f2e8d5', Charcoal: '#4b4b4b', 'Slate Blue': '#64748b',
+  Camo: 'linear-gradient(135deg, #59634a 0 30%, #273221 30% 55%, #a39a76 55% 75%, #394333 75%)',
+  'Black & Cream': 'linear-gradient(135deg, #171717 0 50%, #f2e8d5 50%)',
+  'Cream & Black': 'linear-gradient(135deg, #f2e8d5 0 50%, #171717 50%)',
+  'Black & Red': 'linear-gradient(135deg, #171717 0 50%, #dc2626 50%)',
+  'White & Red': 'linear-gradient(135deg, #f8fafc 0 50%, #dc2626 50%)',
+}
+
 const products: MerchProduct[] = [
   {
     id: 'bouncebackfitt-tumbler-cup',
@@ -91,7 +103,7 @@ export function MerchShop() {
         return (
           <article key={product.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
             <div className="relative aspect-[1.35/1] overflow-hidden bg-secondary/35 p-4 sm:p-5">
-              <img src={image} alt={`${color.name} ${product.name}${selection.back ? ', back' : ''}`} className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]" />
+              <img src={image} alt={`${color.name} ${product.name}${selection.back ? ', back' : ''}`} loading="lazy" decoding="async" className="size-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
               <span className="absolute left-3 top-3 rounded-full border border-border/70 bg-background/85 px-2.5 py-1 text-[11px] font-semibold text-foreground backdrop-blur">{color.name}</span>
               {product.views && (
                 <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 rounded-full border border-border/70 bg-background/90 p-1 backdrop-blur" role="group" aria-label={`${product.name} image view`}>
@@ -115,7 +127,7 @@ export function MerchShop() {
                 <div className="flex min-w-0 flex-wrap gap-1.5" aria-label={`Choose ${product.name} color`}>
                   {product.colors.map((option, index) => (
                     <button key={option.name} type="button" title={option.name} aria-label={`Choose ${option.name} ${product.name}`} aria-pressed={selection.color === index} onClick={() => updateSelection(product.id, { color: index })} className={`size-8 overflow-hidden rounded-lg border bg-secondary/50 p-0.5 transition-all hover:border-primary ${selection.color === index ? 'border-primary ring-2 ring-primary/25' : 'border-border'}`}>
-                      <img src={option.front} alt="" className="size-full object-contain" />
+                      <span aria-hidden="true" className="block size-full rounded-[5px]" style={{ background: colorSwatches[option.name] ?? '#737373' }} />
                     </button>
                   ))}
                 </div>

@@ -20,7 +20,7 @@ export function SiteFooter() {
             <div className="p-6 sm:p-9 lg:p-12">
               <div className="flex items-center gap-4 sm:gap-5">
                 <img
-                  src="/images/logo.png"
+                  src="/images/logo.webp"
                   alt="BounceBackFiTT LLC"
                   className="size-16 shrink-0 rounded-full object-contain sm:size-20"
                 />

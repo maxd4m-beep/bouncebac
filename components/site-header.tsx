@@ -79,7 +79,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link href="/#home" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
           <img
-            src="/images/logo.png"
+            src="/images/logo.webp"
             alt="BounceBackFiTT LLC"
             className="size-14 rounded-full object-contain sm:size-16"
           />

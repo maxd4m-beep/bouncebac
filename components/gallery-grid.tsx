@@ -53,6 +53,7 @@ function VideoTile({ src, label }: { src: string; label: string }) {
         ref={videoRef}
         className="w-full object-cover"
         src={src}
+        preload="none"
         muted
         loop
         playsInline

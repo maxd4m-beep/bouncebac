@@ -24,22 +24,22 @@ export const metadata: Metadata = {
     'BounceBackFiTT LLC is a mobile personal training and sports nutrition business dedicated to helping individuals of all fitness levels reclaim their health and fitness goals across Central Florida.',
   generator: 'v0.app',
   icons: {
-    icon: '/images/logo.png',
-    shortcut: '/images/logo.png',
-    apple: '/images/logo.png',
+    icon: '/images/logo.webp',
+    shortcut: '/images/logo.webp',
+    apple: '/images/logo.webp',
   },
   openGraph: {
     title: 'BounceBackFiTT LLC — Mobile Personal Training',
     description:
       'Personalized mobile training and sports nutrition across Central Florida.',
     type: 'website',
-    images: [{ url: '/images/logo.png', width: 512, height: 512, alt: 'BounceBackFiTT LLC logo' }],
+    images: [{ url: '/images/logo.webp', width: 512, height: 512, alt: 'BounceBackFiTT LLC logo' }],
   },
   twitter: {
     card: 'summary',
     title: 'BounceBackFiTT LLC — Mobile Personal Training',
     description: 'Personalized mobile training and sports nutrition across Central Florida.',
-    images: ['/images/logo.png'],
+    images: ['/images/logo.webp'],
   },
 } 
 

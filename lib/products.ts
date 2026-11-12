@@ -7,53 +7,53 @@ export interface Product {
 }
 
 export const TUMBLER_COLORS = [
-  { name: 'Orange', image: '/images/tumbler-orange.png' },
-  { name: 'White', image: '/images/tumbler-white.png' },
-  { name: 'Black', image: '/images/tumbler-black.png' },
-  { name: 'Green', image: '/images/tumbler-green.png' },
-  { name: 'Red', image: '/images/tumbler-red.png' },
-  { name: 'Blue', image: '/images/tumbler-blue.png' },
-  { name: 'Pink', image: '/images/tumbler-pink.png' },
-  { name: 'Purple', image: '/images/tumbler-purple.png' },
-  { name: 'Navy', image: '/images/tumbler-navy.png' },
-  { name: 'Teal', image: '/images/tumbler-teal.png' },
-  { name: 'Gray', image: '/images/tumbler-gray.png' },
+  { name: 'Orange', image: '/images/tumbler-orange.webp' },
+  { name: 'White', image: '/images/tumbler-white.webp' },
+  { name: 'Black', image: '/images/tumbler-black.webp' },
+  { name: 'Green', image: '/images/tumbler-green.webp' },
+  { name: 'Red', image: '/images/tumbler-red.webp' },
+  { name: 'Blue', image: '/images/tumbler-blue.webp' },
+  { name: 'Pink', image: '/images/tumbler-pink.webp' },
+  { name: 'Purple', image: '/images/tumbler-purple.webp' },
+  { name: 'Navy', image: '/images/tumbler-navy.webp' },
+  { name: 'Teal', image: '/images/tumbler-teal.webp' },
+  { name: 'Gray', image: '/images/tumbler-gray.webp' },
 ]
 
 export const HAT_COLORS = [
-  { name: 'Black & Cream', image: '/images/hat-black-cream.png' },
-  { name: 'Cream & Black', image: '/images/hat-cream-black.png' },
-  { name: 'Black & Red', image: '/images/hat-black-red.png' },
-  { name: 'Slate Blue', image: '/images/hat-slate.png' },
-  { name: 'Charcoal', image: '/images/hat-charcoal.png' },
-  { name: 'Camo', image: '/images/hat-camo.png' },
-  { name: 'Pink', image: '/images/hat-pink.png' },
-  { name: 'Red', image: '/images/hat-red.png' },
-  { name: 'White & Red', image: '/images/hat-white-red.png' },
+  { name: 'Black & Cream', image: '/images/hat-black-cream.webp' },
+  { name: 'Cream & Black', image: '/images/hat-cream-black.webp' },
+  { name: 'Black & Red', image: '/images/hat-black-red.webp' },
+  { name: 'Slate Blue', image: '/images/hat-slate.webp' },
+  { name: 'Charcoal', image: '/images/hat-charcoal.webp' },
+  { name: 'Camo', image: '/images/hat-camo.webp' },
+  { name: 'Pink', image: '/images/hat-pink.webp' },
+  { name: 'Red', image: '/images/hat-red.webp' },
+  { name: 'White & Red', image: '/images/hat-white-red.webp' },
 ]
 
 export const DRAWSTRING_BAG_COLORS = [
-  { name: 'Lavender', image: '/images/drawstring-lavender.png' },
-  { name: 'Cream', image: '/images/drawstring-cream.png' },
-  { name: 'Charcoal', image: '/images/drawstring-gray.png' },
+  { name: 'Lavender', image: '/images/drawstring-lavender.webp' },
+  { name: 'Cream', image: '/images/drawstring-cream.webp' },
+  { name: 'Charcoal', image: '/images/drawstring-gray.webp' },
 ]
 
 export const HOODIE_COLORS = [
-  { name: 'Pink', front: '/images/hoodie-pink-front.png', back: '/images/hoodie-pink-back.png' },
-  { name: 'Red', front: '/images/hoodie-red-front.png', back: '/images/hoodie-red-back.png' },
-  { name: 'Black', front: '/images/hoodie-black-front.png', back: '/images/hoodie-black-back.png' },
+  { name: 'Pink', front: '/images/hoodie-pink-front.webp', back: '/images/hoodie-pink-back.webp' },
+  { name: 'Red', front: '/images/hoodie-red-front.webp', back: '/images/hoodie-red-back.webp' },
+  { name: 'Black', front: '/images/hoodie-black-front.webp', back: '/images/hoodie-black-back.webp' },
 ]
 
 export const ADULT_SHIRT_COLORS = [
-  { name: 'Black', front: '/images/adult-shirt-black-front.png', back: '/images/adult-shirt-black-back.png' },
-  { name: 'Pink', front: '/images/adult-shirt-pink-front.png', back: '/images/adult-shirt-pink-back.png' },
-  { name: 'White', front: '/images/adult-shirt-white-front.png', back: '/images/adult-shirt-white-back.png' },
-  { name: 'Red', front: '/images/adult-shirt-red-front.png', back: '/images/adult-shirt-red-back.png' },
+  { name: 'Black', front: '/images/adult-shirt-black-front.webp', back: '/images/adult-shirt-black-back.webp' },
+  { name: 'Pink', front: '/images/adult-shirt-pink-front.webp', back: '/images/adult-shirt-pink-back.webp' },
+  { name: 'White', front: '/images/adult-shirt-white-front.webp', back: '/images/adult-shirt-white-back.webp' },
+  { name: 'Red', front: '/images/adult-shirt-red-front.webp', back: '/images/adult-shirt-red-back.webp' },
 ]
 
 export const KIDS_SHIRT_COLORS = [
-  { name: 'Red', front: '/images/kids-shirt-red-front.png', back: '/images/kids-shirt-red-back.png' },
-  { name: 'Pink', front: '/images/kids-shirt-pink-front.png', back: '/images/kids-shirt-pink-back.png' },
+  { name: 'Red', front: '/images/kids-shirt-red-front.webp', back: '/images/kids-shirt-red-back.webp' },
+  { name: 'Pink', front: '/images/kids-shirt-pink-front.webp', back: '/images/kids-shirt-pink-back.webp' },
 ]
 
 export const PRODUCTS: Product[] = [
