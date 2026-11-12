@@ -40,11 +40,14 @@ function VideoTile({ src, label }: { src: string; label: string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
-  const play = () => {
-    const el = videoRef.current
-    if (!el) return
-    void el.play()
-    setPlaying(true)
+  const play = async () => {
+    const element = videoRef.current
+    if (!element) return
+    try {
+      await element.play()
+    } catch {
+      setPlaying(false)
+    }
   }
 
   return (

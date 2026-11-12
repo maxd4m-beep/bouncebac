@@ -97,7 +97,10 @@ export function MerchShop() {
   }
 
   function updateSelection(id: string, update: Partial<{ color: number; back: boolean }>) {
-    setSelections((current) => ({ [id]: { ...getSelection(id), ...update }, ...current }))
+    setSelections((current) => ({
+      ...current,
+      [id]: { ...(current[id] ?? { color: 0, back: false }), ...update },
+    }))
   }
 
   return (
@@ -115,7 +118,7 @@ export function MerchShop() {
               {product.views && (
                 <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 rounded-full border border-border/70 bg-background/90 p-1 backdrop-blur" role="group" aria-label={`${product.name} image view`}>
                   {(['front', 'back'] as const).map((view) => (
-                    <button key={view} type="button" onClick={() => updateSelection(product.id, { back: view === 'back' })} aria-pressed={selection.back === (view === 'back')} className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${selection.back === (view === 'back') ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>
+                    <button key={view} type="button" aria-label={`${view} view of ${product.name}`} onClick={() => updateSelection(product.id, { back: view === 'back' })} aria-pressed={selection.back === (view === 'back')} className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${selection.back === (view === 'back') ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>
                   ))}
                 </div>
               )}
