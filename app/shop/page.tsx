@@ -111,7 +111,7 @@ export default function ShopPage() {
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-28">
         <ShopCategoryTabs />
 
-        <section id="training" aria-labelledby="training-heading" className="scroll-mt-40 pt-8">
+        <section id="training" aria-labelledby="training-heading" className="scroll-mt-28 pt-8">
           <div className="mb-10 max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Personalized coaching</p>
             <h2 id="training-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Training & nutrition</h2>
@@ -152,7 +152,7 @@ export default function ShopPage() {
           <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put together the right package for you.</p>
         </section>
 
-        <section id="merchandise" aria-labelledby="merchandise-heading" className="mt-20 scroll-mt-40 border-t border-border pt-16 md:mt-28 md:pt-20">
+        <section id="merchandise" aria-labelledby="merchandise-heading" className="mt-20 scroll-mt-28 border-t border-border pt-16 md:mt-28 md:pt-20">
           <div className="mb-2">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Wear the comeback</p>
             <h2 id="merchandise-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Clothing & accessories</h2>

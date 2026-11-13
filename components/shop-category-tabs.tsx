@@ -22,7 +22,7 @@ export function ShopCategoryTabs() {
   }, [])
 
   return (
-    <nav aria-label="Shop categories" className="sticky top-[88px] z-40 -mx-5 mb-8 border-y border-border/70 bg-background/90 px-5 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:top-[96px]">
+    <nav aria-label="Shop categories" className="relative mb-8 -mx-5 border-b border-border/70 bg-background/60 px-5 py-3 sm:-mx-6 sm:px-6">
       <div className="mx-auto flex max-w-6xl gap-2">
         {categories.map(({ id, label }) => {
           const active = activeCategory === id

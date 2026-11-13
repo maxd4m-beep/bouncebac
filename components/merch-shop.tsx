@@ -113,12 +113,12 @@ export function MerchShop() {
         return (
           <article key={product.id} className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl">
             <div className="relative aspect-[1.35/1] overflow-hidden bg-secondary/35 p-4 sm:p-5">
-              <img src={image} alt={`${color.name} ${product.name}${selection.back ? ', back' : ''}`} loading="lazy" decoding="async" className="size-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
-              <span className="absolute left-3 top-3 rounded-full border border-border/70 bg-background/85 px-2.5 py-1 text-[11px] font-semibold text-foreground backdrop-blur">{color.name}</span>
+              <img key={image} src={image} alt={`${color.name} ${product.name}${selection.back ? ', back' : ''}`} loading="lazy" decoding="async" className="product-image-swap size-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+              <span key={color.name} className="product-color-swap absolute left-3 top-3 rounded-full border border-border/70 bg-background/85 px-2.5 py-1 text-[11px] font-semibold text-foreground backdrop-blur">{color.name}</span>
               {product.views && (
                 <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 rounded-full border border-border/70 bg-background/90 p-1 backdrop-blur" role="group" aria-label={`${product.name} image view`}>
                   {(['front', 'back'] as const).map((view) => (
-                    <button key={view} type="button" aria-label={`${view} view of ${product.name}`} onClick={() => updateSelection(product.id, { back: view === 'back' })} aria-pressed={selection.back === (view === 'back')} className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${selection.back === (view === 'back') ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>
+                    <button key={view} type="button" aria-label={`${view} view of ${product.name}`} onClick={() => updateSelection(product.id, { back: view === 'back' })} aria-pressed={selection.back === (view === 'back')} className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors duration-200 ease-out ${selection.back === (view === 'back') ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>
                   ))}
                 </div>
               )}
@@ -136,7 +136,7 @@ export function MerchShop() {
               <div className="mt-4 flex items-center justify-between gap-3">
                 <div className="flex min-w-0 flex-wrap gap-1.5" aria-label={`Choose ${product.name} color`}>
                   {product.colors.map((option, index) => (
-                    <button key={option.name} type="button" title={option.name} aria-label={`Choose ${option.name} ${product.name}`} aria-pressed={selection.color === index} onClick={() => updateSelection(product.id, { color: index })} className={`size-8 overflow-hidden rounded-lg border bg-secondary/50 p-0.5 transition-all hover:border-primary ${selection.color === index ? 'border-primary ring-2 ring-primary/25' : 'border-border'}`}>
+                    <button key={option.name} type="button" title={option.name} aria-label={`Choose ${option.name} ${product.name}`} aria-pressed={selection.color === index} onClick={() => updateSelection(product.id, { color: index })} className={`size-8 overflow-hidden rounded-lg border bg-secondary/50 p-0.5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary active:scale-95 ${selection.color === index ? 'border-primary ring-2 ring-primary/25' : 'border-border'}`}>
                       <span aria-hidden="true" className="block size-full rounded-[5px]" style={{ background: colorSwatches[option.name] ?? '#737373' }} />
                     </button>
                   ))}

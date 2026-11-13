@@ -142,6 +142,32 @@
     transform: none;
   }
 
+  .product-image-swap {
+    animation: product-image-swap 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .product-color-swap {
+    animation: product-color-swap 180ms ease-out both;
+  }
+
+  @keyframes product-image-swap {
+    from {
+      opacity: 0.4;
+      transform: scale(0.975);
+      filter: blur(3px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes product-color-swap {
+    from { opacity: 0.35; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .poppy-button {
     position: relative;
     overflow: hidden;
