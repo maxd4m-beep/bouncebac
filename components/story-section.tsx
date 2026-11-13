@@ -74,10 +74,11 @@ export function StorySection() {
               momentum to schedules, travel, or motivation. We bring the training to you.
             </p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              People often ask why I chose this route. It&apos;s simple: most of us have been in a place
-              where life moved us away from our health and fitness goals. When it&apos;s time to get back
-              on track, we say &quot;I need to bounce back.&quot; I say &quot;BounceBackFiTT LLC&quot; — with the two
-              T&apos;s representing the training and tension that help people move forward with confidence.
+        People often ask why I chose this route. It&apos;s simple: most of us have been in a place
+        where life moved us away from our health and fitness goals. When it&apos;s time to get back
+        on track, we say &quot;I need to bounce back.&quot; This inspired my decision in the business name
+        &quot;BounceBackFiTT LLC&quot; — with the two T&apos;s representing training and tension which is needed
+        to move forward with confidence.
             </p>
           </div>
 
