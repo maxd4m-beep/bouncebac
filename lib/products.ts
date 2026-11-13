@@ -79,9 +79,10 @@ export const HAT_COLORS = [
 ]
 
 export const DRAWSTRING_BAG_COLORS = [
-  { name: 'Lavender', image: '/images/drawstring-lavender.webp' },
+  { name: 'Pink', image: '/images/drawstring-lavender.webp' },
   { name: 'Cream', image: '/images/drawstring-cream.webp' },
   { name: 'Charcoal', image: '/images/drawstring-gray.webp' },
+  { name: 'Red', image: '/images/drawstring-red.png' },
 ]
 
 export const HOODIE_COLORS = [
