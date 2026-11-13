@@ -132,13 +132,6 @@ export const PRODUCTS: Product[] = [
     images: ADULT_SHIRT_COLORS.flatMap(({ front, back }) => [front, back]),
   },
   {
-    id: 'bouncebackfitt-adult-shirt-front-only',
-    name: 'BounceBackFiTT LLC Adult Shirt — Front Only',
-    description: 'Adult T-shirt with the BounceBackFiTT LLC front design only.',
-    priceInCents: 2000,
-    images: ADULT_SHIRT_COLORS.map(({ front }) => front),
-  },
-  {
     id: 'bouncebackfitt-hoodie',
     name: 'BounceBackFiTT LLC Hoodie',
     description: 'Cozy hoodie with BounceBackFiTT LLC chest logo and sleeve/back graphics.',

@@ -57,13 +57,6 @@ const products: MerchProduct[] = [
     views: true,
   },
   {
-    id: 'bouncebackfitt-adult-shirt-front-only',
-    name: 'Adult Shirt · Front Only',
-    price: 20,
-    description: 'Classic tee with the BounceBackFiTT chest design only.',
-    colors: ADULT_SHIRT_COLORS.map((color) => ({ name: color.name, front: color.front })),
-  },
-  {
     id: 'bouncebackfitt-kids-shirt',
     name: 'Kids’ Shirts',
     price: 15,

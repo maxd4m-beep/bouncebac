@@ -19,7 +19,6 @@ const colorOptions: Record<string, { name: string }[]> = {
   'bouncebackfitt-snapback-hat': HAT_COLORS,
   'bouncebackfitt-kids-shirt': KIDS_SHIRT_COLORS,
   'bouncebackfitt-adult-shirt': ADULT_SHIRT_COLORS,
-  'bouncebackfitt-adult-shirt-front-only': ADULT_SHIRT_COLORS,
   'bouncebackfitt-hoodie': HOODIE_COLORS,
   'bouncebackfitt-drawstring-backpack': DRAWSTRING_BAG_COLORS,
 }
