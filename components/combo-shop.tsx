@@ -6,12 +6,12 @@ import { COMBO_BUNDLES, DRAWSTRING_BAG_COLORS, HAT_COLORS, HOODIE_COLORS, ADULT_
 import type { CartVariantSelection } from '@/components/cart-context'
 import { useCart } from '@/components/cart-context'
 
-const colorsByProduct: Record<string, string[]> = {
-  'bouncebackfitt-snapback-hat': HAT_COLORS.map(({ name }) => name),
-  'bouncebackfitt-hoodie': HOODIE_COLORS.map(({ name }) => name),
-  'bouncebackfitt-adult-shirt': ADULT_SHIRT_COLORS.map(({ name }) => name),
-  'bouncebackfitt-tumbler-cup': TUMBLER_COLORS.map(({ name }) => name),
-  'bouncebackfitt-drawstring-backpack': DRAWSTRING_BAG_COLORS.map(({ name }) => name),
+const colorsByProduct: Record<string, { name: string; image: string }[]> = {
+  'bouncebackfitt-snapback-hat': HAT_COLORS.map(({ name, image }) => ({ name, image })),
+  'bouncebackfitt-hoodie': HOODIE_COLORS.map(({ name, front }) => ({ name, image: front })),
+  'bouncebackfitt-adult-shirt': ADULT_SHIRT_COLORS.map(({ name, front }) => ({ name, image: front })),
+  'bouncebackfitt-tumbler-cup': TUMBLER_COLORS.map(({ name, image }) => ({ name, image })),
+  'bouncebackfitt-drawstring-backpack': DRAWSTRING_BAG_COLORS.map(({ name, image }) => ({ name, image })),
 }
 
 export function ComboShop() {
@@ -22,7 +22,7 @@ export function ComboShop() {
     return selections[bundle.id] ?? bundle.includes.map((item) => ({
       productId: item.productId,
       label: item.label,
-      color: colorsByProduct[item.productId][0],
+      color: colorsByProduct[item.productId][0].name,
     }))
   }
 
@@ -33,7 +33,7 @@ export function ComboShop() {
       const currentSelections = current[bundleId] ?? bundle.includes.map((item) => ({
         productId: item.productId,
         label: item.label,
-        color: colorsByProduct[item.productId][0],
+        color: colorsByProduct[item.productId][0].name,
       }))
       return {
         ...current,
@@ -64,7 +64,19 @@ export function ComboShop() {
                 <span className="shrink-0 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">Save ${(savings / 100).toFixed(0)}</span>
               </div>
 
-              <div className="mt-4 space-y-3">
+              <div className={`mt-5 grid gap-2 ${bundle.includes.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`} aria-label={`${bundle.name} included products`}>
+                {bundleSelections.map((selection) => {
+                  const option = colorsByProduct[selection.productId].find(({ name }) => name === selection.color)
+                  return (
+                    <div key={selection.productId} className="relative overflow-hidden rounded-xl bg-secondary/35 p-2">
+                      {option && <img src={option.image} alt={`${selection.color} ${selection.label}`} loading="lazy" decoding="async" className="aspect-square w-full object-contain" />}
+                      <span className="mt-1 block truncate text-center text-[10px] text-muted-foreground">{selection.label}</span>
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-3">
                 {bundle.includes.map((included, index) => (
                   <label key={included.productId} className="grid grid-cols-[minmax(0,1fr)_minmax(140px,0.9fr)] items-center gap-3 text-sm">
                     <span className="text-muted-foreground">{included.label}</span>
@@ -74,7 +86,7 @@ export function ComboShop() {
                       aria-label={`Choose ${included.label} color for ${bundle.name}`}
                       className="h-10 min-w-0 rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
-                      {colorsByProduct[included.productId].map((color) => <option key={color} value={color}>{color}</option>)}
+                      {colorsByProduct[included.productId].map(({ name }) => <option key={name} value={name}>{name}</option>)}
                     </select>
                   </label>
                 ))}
