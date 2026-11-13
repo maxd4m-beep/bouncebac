@@ -1,3 +1,5 @@
+import { TrainingVideo } from '@/components/training-video'
+
 const certifiedIn = ['Master Trainer', 'Personal Trainer', 'Sports Nutritionist']
 const programsFor = ['Beginners', 'Intermediates', 'Advanced', 'Youth', 'Seniors']
 
@@ -83,13 +85,7 @@ export function StorySection() {
           </div>
 
           <div className="surface-glow overflow-hidden rounded-2xl border border-border">
-            <iframe
-              className="aspect-video w-full"
-              src="https://www.youtube.com/embed/FJgxoo6D1Pk"
-              title="BounceBackFiTT LLC training video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+            <TrainingVideo />
           </div>
         </div>
 
