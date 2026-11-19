@@ -75,6 +75,7 @@ export const HAT_COLORS = [
   { name: 'Camo', image: '/images/hat-camo.webp' },
   { name: 'Pink', image: '/images/hat-pink.webp' },
   { name: 'Red & Black', image: '/images/hat-red.webp' },
+  { name: 'Red', image: '/images/hat-solid-red.png' },
   { name: 'White & Red', image: '/images/hat-white-red.webp' },
 ]
 
