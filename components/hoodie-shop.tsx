@@ -24,7 +24,7 @@ export function HoodieShop() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Available now</p>
           <h3 className="mt-2 font-heading text-2xl font-black text-foreground">BounceBackFiTT LLC Hoodie</h3>
-          <p className="mt-4 text-3xl font-black text-foreground">$45.00 <span className="text-sm font-medium text-muted-foreground">each</span></p>
+          <p className="mt-4 text-3xl font-black text-foreground">$50.00 <span className="text-sm font-medium text-muted-foreground">each</span></p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Cozy pullover hoodie with a chest logo and bold BounceBackFiTT LLC sleeve branding.</p>
           <div className="mt-7 flex rounded-full border border-border p-1" role="group" aria-label="Choose hoodie view">
             {(['front', 'back'] as const).map((view) => <button key={view} type="button" onClick={() => setSide(view)} className={`flex-1 rounded-full py-2 text-xs font-semibold capitalize transition-colors ${side === view ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}>{view}</button>)}

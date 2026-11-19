@@ -23,7 +23,7 @@ export function HatShop() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Available now</p>
           <h3 className="mt-2 font-heading text-2xl font-black text-foreground">BounceBackFiTT LLC Snapback Hat</h3>
-          <p className="mt-4 text-3xl font-black text-foreground">$25.00 <span className="text-sm font-medium text-muted-foreground">each</span></p>
+          <p className="mt-4 text-3xl font-black text-foreground">$20.00 <span className="text-sm font-medium text-muted-foreground">each</span></p>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Structured snapback fit with an embroidered BounceBackFiTT LLC patch.</p>
           <p className="mt-7 text-sm font-semibold text-foreground">Color: <span className="font-normal text-muted-foreground">{selectedColor.name}</span></p>
           <div className="mt-3 grid grid-cols-5 gap-2" aria-label="Choose hat color">

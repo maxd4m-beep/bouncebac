@@ -23,6 +23,7 @@ const colorSwatches: Record<string, string> = {
   'Black & Cream': 'linear-gradient(135deg, #171717 0 50%, #f2e8d5 50%)',
   'Cream & Black': 'linear-gradient(135deg, #f2e8d5 0 50%, #171717 50%)',
   'Black & Red': 'linear-gradient(135deg, #171717 0 50%, #dc2626 50%)',
+  'Red & Black': 'linear-gradient(135deg, #dc2626 0 65%, #171717 65%)',
   'White & Red': 'linear-gradient(135deg, #f8fafc 0 50%, #dc2626 50%)',
 }
 
