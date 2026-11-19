@@ -20,8 +20,8 @@ export const COMBO_BUNDLES = [
   {
     id: 'combo-hoodie-hat',
     name: 'Hoodie + Hat',
-    priceInCents: 6000,
-    regularPriceInCents: 6500,
+    priceInCents: 6500,
+    regularPriceInCents: 7000,
     includes: [
       { productId: 'bouncebackfitt-hoodie', label: 'Hoodie' },
       { productId: 'bouncebackfitt-snapback-hat', label: 'Hat' },
@@ -40,8 +40,8 @@ export const COMBO_BUNDLES = [
   {
     id: 'combo-everything',
     name: 'Full Gear Bundle',
-    priceInCents: 8500,
-    regularPriceInCents: 12200,
+    priceInCents: 9000,
+    regularPriceInCents: 12700,
     includes: [
       { productId: 'bouncebackfitt-snapback-hat', label: 'Hat' },
       { productId: 'bouncebackfitt-hoodie', label: 'Hoodie' },
@@ -74,7 +74,7 @@ export const HAT_COLORS = [
   { name: 'Charcoal', image: '/images/hat-charcoal.webp' },
   { name: 'Camo', image: '/images/hat-camo.webp' },
   { name: 'Pink', image: '/images/hat-pink.webp' },
-  { name: 'Red', image: '/images/hat-red.webp' },
+  { name: 'Red & Black', image: '/images/hat-red.webp' },
   { name: 'White & Red', image: '/images/hat-white-red.webp' },
 ]
 
@@ -136,7 +136,7 @@ export const PRODUCTS: Product[] = [
     id: 'bouncebackfitt-hoodie',
     name: 'BounceBackFiTT LLC Hoodie',
     description: 'Cozy hoodie with BounceBackFiTT LLC chest logo and sleeve/back graphics.',
-    priceInCents: 4500,
+    priceInCents: 5000,
     images: HOODIE_COLORS.flatMap(({ front, back }) => [front, back]),
   },
   {
