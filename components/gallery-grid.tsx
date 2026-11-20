@@ -8,6 +8,28 @@ type MediaItem =
   | { type: 'video'; src: string; label: string }
 
 const media: MediaItem[] = [
+  { type: 'image', src: '/gallery/B92636C2-4F52-4FD1-9F39-D9DC4CB70838.jpeg', alt: 'Frederick and participants flip a large tire at an outdoor training event.' },
+  { type: 'image', src: '/gallery/IMG_0105.jpeg', alt: 'Frederick poses outdoors after strength training.' },
+  { type: 'image', src: '/gallery/IMG_0307.jpeg', alt: 'BounceBackFiTT LLC championship belts displayed at a fitness event.' },
+  { type: 'image', src: '/gallery/IMG_0565.jpeg', alt: 'Frederick flexes after an outdoor workout.' },
+  { type: 'image', src: '/gallery/IMG_0884.jpeg', alt: 'Frederick celebrates with a community member at a fitness event.' },
+  { type: 'image', src: '/gallery/IMG_2511.jpeg', alt: 'Frederick presents a medal to a young athlete.' },
+  { type: 'image', src: '/gallery/IMG_2514.jpeg', alt: 'Frederick celebrates a young athlete holding a football and medal.' },
+  { type: 'image', src: '/gallery/IMG_2516.jpeg', alt: 'Frederick and a young athlete celebrate at an outdoor event.' },
+  { type: 'image', src: '/gallery/IMG_2519.jpeg', alt: 'Frederick presents medals to participants at a community event.' },
+  { type: 'image', src: '/gallery/IMG_2520.jpeg', alt: 'Frederick poses outdoors following a strength workout.' },
+  { type: 'image', src: '/gallery/IMG_2522.jpeg', alt: 'Frederick encourages a young participant at a fitness event.' },
+  { type: 'image', src: '/gallery/IMG_5790.jpeg', alt: 'Frederick demonstrates an outdoor bodyweight exercise.' },
+  { type: 'image', src: '/gallery/IMG_5791.jpeg', alt: 'Frederick works through a medicine-ball core exercise outdoors.' },
+  { type: 'image', src: '/gallery/IMG_5796.jpeg', alt: 'Frederick holds a plank during an outdoor conditioning workout.' },
+  { type: 'image', src: '/gallery/IMG_5801.jpeg', alt: 'Frederick performs a ground-based strength movement.' },
+  { type: 'image', src: '/gallery/IMG_5802.jpeg', alt: 'Frederick pauses between sets during outdoor training.' },
+  { type: 'image', src: '/gallery/IMG_5806.jpeg', alt: 'Frederick trains with a large tire at an outdoor workout.' },
+  { type: 'image', src: '/gallery/IMG_5807.jpeg', alt: 'Frederick demonstrates a functional fitness drill outdoors.' },
+  { type: 'image', src: '/gallery/IMG_5874.jpeg', alt: 'Frederick in a home-gym strength training session.' },
+  { type: 'image', src: '/gallery/IMG_7644.jpeg', alt: 'Frederick flexes after a strength-training session.' },
+  { type: 'image', src: '/gallery/IMG_7664.jpeg', alt: 'Frederick with a participant at a community fitness event.' },
+  { type: 'image', src: '/gallery/IMG_9073.jpeg', alt: 'A collage documenting Frederick’s fitness progress.' },
   { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion' },
   {
     type: 'image',
