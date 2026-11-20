@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 type MediaItem =
   | { type: 'image'; src: string; alt: string }
-  | { type: 'video'; src: string; label: string }
+  | { type: 'video'; src: string; label: string; poster: string }
 
 const recentPhotos: MediaItem[] = [
   { type: 'image', src: '/gallery/IMG_7776.jpeg', alt: 'Young athlete presses a barbell overhead during outdoor training.' },
@@ -62,22 +62,61 @@ const archivePhotos: MediaItem[] = [
   { type: 'image', src: '/gallery/photo-3.avif', alt: 'Performance training moment.' },
 ]
 
-const galleryVideos: MediaItem[] = [
-  { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion' },
-  { type: 'video', src: '/gallery/clip-2.mp4', label: 'Conditioning drill' },
-  { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight' },
+const uploadedVideoPaths = [
+  '1894687ba1f54233960180e21f5b8ffb.MOV',
+  '1c5ad3eb222d44ffa784efc812210c05.MOV',
+  '1de7ac5f98f3451db9345926d0acdb97.MOV',
+  '1dfeab47cc21417d847e3f27038c868a.MOV',
+  '1e32b6eb30bb4eadb65a641724ce9174.MOV',
+  '22d84465562144a4b72bbacdf989eb55.MOV',
+  '298bf16f90fa41f0be3e733b6217d9e6.MOV',
+  '2e7eeb61ddfc4624ac4cfa849328bcae.MOV',
+  '2ed87fb206154f06b5c9b5778a81f087.MOV',
+  '32b016462aff46ea8d65775de11dc5f5.MOV',
+  '3757a6c8465343f78394c4745ea4c846.MOV',
+  '45e9b86c24d54c8c84f8eac91e96d872.MOV',
+  '4a2026c02ec3409c8d3dd99c45658150.MOV',
+  '4a585385045e48f8904d3ac5d98e60f1.MOV',
+  '4b81d7431a1346deac4303c33dbfb3ee.MOV',
+  '4d21a75a8e0b434a9ed72c5072585d9d.MOV',
+  '6637f2b0e73e4d249c109294f39c7f43.MOV',
+  '8ed243a34d6d4f018fb80dfa456be1c8.MOV',
+  'IMG_0558.MOV',
+  'a0d435c46c394bb58ceed6bb9a201c60.MOV',
+  'a514531366bb48b481283ec929cdd4e3.MOV',
+  'a8a6187d08184b6badb969643372ee76.MOV',
+  'aab9cb58d50443b0b32da88eb85e5b4a.MOV',
+  'ad61fa435913427389e5a39a4668e804.MOV',
+  'b966ec05d73f44cd90598d00eaffa0c6.MOV',
+  'c21b4d356cb64268bc791f65c8c8bc8d.MOV',
+  'c22c6435e11041849a12b81f184fe6a5.MOV',
+  'c26d5e823c30411d964972297dcb7725.MOV',
+  'c8abbb98a79846dc872f25d779df50a4.MOV',
+  'cebe0bcb1f6347e5ab8520090543fa37.MOV',
+  'cf686782043f423c88df67b2a134c30f.MOV',
+  'dc73accaf29a410bb251602d11a100e6.MOV',
+  'dfba956e352e44ad91b0a47319f7e164.MOV',
+  'ee27d3e3a1d14f13a8d8a9edfd144371.MOV',
+  'eecfa865b5e645dd969fccf5af18582a.MOV',
 ]
 
-const media: MediaItem[] = [
-  ...recentPhotos.slice(0, 6),
-  galleryVideos[0],
-  ...recentPhotos.slice(6, 12),
-  galleryVideos[1],
-  ...recentPhotos.slice(12, 18),
-  galleryVideos[2],
-  ...recentPhotos.slice(18),
-  ...archivePhotos,
+const posterPhotos = [...recentPhotos, ...archivePhotos]
+const uploadedVideos: MediaItem[] = uploadedVideoPaths.map((fileName, index) => ({
+  type: 'video',
+  src: `/gallery/${fileName}`,
+  label: `Community training video ${String(index + 1).padStart(2, '0')}`,
+  poster: posterPhotos[index].src,
+}))
+
+const galleryVideos: MediaItem[] = [
+  { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion', poster: '/gallery/photo-1.avif' },
+  { type: 'video', src: '/gallery/clip-2.mp4', label: 'Conditioning drill', poster: '/gallery/photo-2.avif' },
+  { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight', poster: '/gallery/photo-3.avif' },
 ]
+
+const photos = [...recentPhotos, ...archivePhotos]
+const videos = [...uploadedVideos, ...galleryVideos]
+const media: MediaItem[] = photos.flatMap((photo, index) => videos[index] ? [photo, videos[index]] : [photo])
 
 function PlayIcon({ className }: { className?: string }) {
   return (
