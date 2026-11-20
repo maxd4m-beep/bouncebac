@@ -7,7 +7,34 @@ type MediaItem =
   | { type: 'image'; src: string; alt: string }
   | { type: 'video'; src: string; label: string }
 
-const media: MediaItem[] = [
+const recentPhotos: MediaItem[] = [
+  { type: 'image', src: '/gallery/IMG_7776.jpeg', alt: 'Young athlete presses a barbell overhead during outdoor training.' },
+  { type: 'image', src: '/gallery/IMG_7792.jpeg', alt: 'Participants practice tire-flip conditioning at a community workout.' },
+  { type: 'image', src: '/gallery/IMG_7793.jpeg', alt: 'BounceBackFiTT LLC community members at an outdoor training event.' },
+  { type: 'image', src: '/gallery/IMG_8650.jpeg', alt: 'Athletes work through a strength exercise at an outdoor event.' },
+  { type: 'image', src: '/gallery/IMG_8651.jpeg', alt: 'Frederick coaches a participant during an outdoor workout.' },
+  { type: 'image', src: '/gallery/IMG_8652.jpeg', alt: 'A community training session in progress.' },
+  { type: 'image', src: '/gallery/IMG_8653.jpeg', alt: 'Participants take part in a BounceBackFiTT LLC fitness challenge.' },
+  { type: 'image', src: '/gallery/IMG_8654.jpeg', alt: 'Athletes gather between outdoor workout stations.' },
+  { type: 'image', src: '/gallery/IMG_8657.jpeg', alt: 'A participant practices strength training outdoors.' },
+  { type: 'image', src: '/gallery/IMG_8683.jpeg', alt: 'Frederick leads a community conditioning drill.' },
+  { type: 'image', src: '/gallery/IMG_8690.jpeg', alt: 'Participants train together at an outdoor fitness event.' },
+  { type: 'image', src: '/gallery/IMG_8691.jpeg', alt: 'A BounceBackFiTT LLC workout participant in action.' },
+  { type: 'image', src: '/gallery/IMG_8693.jpeg', alt: 'Outdoor strength and conditioning practice.' },
+  { type: 'image', src: '/gallery/IMG_8696.jpeg', alt: 'Frederick and participants during a community fitness session.' },
+  { type: 'image', src: '/gallery/IMG_8699.jpeg', alt: 'A training demonstration at the BounceBackFiTT LLC event.' },
+  { type: 'image', src: '/gallery/IMG_8703.jpeg', alt: 'Participants work on functional fitness movements outdoors.' },
+  { type: 'image', src: '/gallery/IMG_8705.jpeg', alt: 'A moment from the outdoor community workout.' },
+  { type: 'image', src: '/gallery/IMG_8718.jpeg', alt: 'Athletes and coach share a training session.' },
+  { type: 'image', src: '/gallery/IMG_8721.jpeg', alt: 'Frederick coaches an outdoor strength exercise.' },
+  { type: 'image', src: '/gallery/IMG_8724.jpeg', alt: 'Community members participate in a fitness challenge.' },
+  { type: 'image', src: '/gallery/IMG_8726.jpeg', alt: 'Outdoor training with BounceBackFiTT LLC.' },
+  { type: 'image', src: '/gallery/IMG_8728.jpeg', alt: 'An athlete completes a conditioning drill.' },
+  { type: 'image', src: '/gallery/IMG_8729.jpeg', alt: 'A participant trains with the group outdoors.' },
+  { type: 'image', src: '/gallery/IMG_8756.jpeg', alt: 'Frederick supports athletes at a community fitness event.' },
+]
+
+const archivePhotos: MediaItem[] = [
   { type: 'image', src: '/gallery/B92636C2-4F52-4FD1-9F39-D9DC4CB70838.jpeg', alt: 'Frederick and participants flip a large tire at an outdoor training event.' },
   { type: 'image', src: '/gallery/IMG_0105.jpeg', alt: 'Frederick poses outdoors after strength training.' },
   { type: 'image', src: '/gallery/IMG_0307.jpeg', alt: 'BounceBackFiTT LLC championship belts displayed at a fitness event.' },
@@ -30,24 +57,26 @@ const media: MediaItem[] = [
   { type: 'image', src: '/gallery/IMG_7644.jpeg', alt: 'Frederick flexes after a strength-training session.' },
   { type: 'image', src: '/gallery/IMG_7664.jpeg', alt: 'Frederick with a participant at a community fitness event.' },
   { type: 'image', src: '/gallery/IMG_9073.jpeg', alt: 'A collage documenting Frederick’s fitness progress.' },
+  { type: 'image', src: '/gallery/photo-1.avif', alt: 'Mobile personal training session.' },
+  { type: 'image', src: '/gallery/photo-2.avif', alt: 'Strength and conditioning work.' },
+  { type: 'image', src: '/gallery/photo-3.avif', alt: 'Performance training moment.' },
+]
+
+const galleryVideos: MediaItem[] = [
   { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion' },
-  {
-    type: 'image',
-    src: '/gallery/photo-1.avif',
-    alt: 'Mobile personal training session',
-  },
   { type: 'video', src: '/gallery/clip-2.mp4', label: 'Conditioning drill' },
-  {
-    type: 'image',
-    src: '/gallery/photo-2.avif',
-    alt: 'Strength and conditioning work',
-  },
-  {
-    type: 'image',
-    src: '/gallery/photo-3.avif',
-    alt: 'Performance training moment',
-  },
   { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight' },
+]
+
+const media: MediaItem[] = [
+  ...recentPhotos.slice(0, 6),
+  galleryVideos[0],
+  ...recentPhotos.slice(6, 12),
+  galleryVideos[1],
+  ...recentPhotos.slice(12, 18),
+  galleryVideos[2],
+  ...recentPhotos.slice(18),
+  ...archivePhotos,
 ]
 
 function PlayIcon({ className }: { className?: string }) {
@@ -76,7 +105,7 @@ function VideoTile({ src, label }: { src: string; label: string }) {
     <figure className="group relative block break-inside-avoid overflow-hidden rounded-2xl bg-card shadow-sm ring-1 ring-border/60 transition-all duration-300 hover:shadow-xl hover:ring-border">
       <video
         ref={videoRef}
-        className="w-full object-cover"
+        className="aspect-[4/5] w-full bg-black object-cover"
         src={src}
         preload="none"
         muted
