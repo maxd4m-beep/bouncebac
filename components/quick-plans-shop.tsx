@@ -1,0 +1,103 @@
+import Link from 'next/link'
+import { ArrowUpRight, Check, Clock3, LockKeyhole } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { startQuickPlanCheckout } from '@/app/shop/actions'
+import { getQuickPlansForCatalog } from '@/lib/quick-plans'
+
+function formatPrice(priceInCents: number) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(priceInCents / 100)
+}
+
+export async function QuickPlansShop() {
+  const plans = await getQuickPlansForCatalog()
+  const mealPlans = plans.filter(({ data }) => data.category === 'meal-plan' && data.status === 'published')
+  const upcomingPlans = plans.filter(({ data }) => data.status === 'coming-soon')
+
+  return (
+    <section id="quick-plans" aria-labelledby="quick-plans-heading" className="mt-20 scroll-mt-28 border-t border-border pt-16 md:mt-28 md:pt-20">
+      <div className="max-w-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Ready-made programs</p>
+        <h2 id="quick-plans-heading" className="mt-3 font-heading text-3xl font-black tracking-tight text-foreground sm:text-4xl">Quick Plans</h2>
+        <p className="mt-4 text-base leading-relaxed text-muted-foreground">Choose a ready-made plan, pay once, then view or download the full PDF. These fixed plans are not customized to your goals, schedule, health history, or food preferences.</p>
+      </div>
+
+      <div className="mt-8 grid gap-4 rounded-2xl border border-primary/20 bg-primary/5 p-5 sm:grid-cols-2 sm:p-6">
+        <div>
+          <p className="text-sm font-bold text-foreground">Quick Plan · Ready-made</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">A fixed PDF program for a one-time $60 purchase. No personal changes or ongoing coaching are included.</p>
+        </div>
+        <div>
+          <p className="text-sm font-bold text-foreground">Custom coaching · Built around you</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">For a plan tailored to your goals and circumstances, explore <Link href="#training" className="font-semibold text-primary underline underline-offset-4">personalized training and nutrition</Link>.</p>
+        </div>
+      </div>
+
+      <div className="mt-10">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Meal plans</p>
+            <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Four-week whole-food plans</h3>
+          </div>
+          <p className="text-sm text-muted-foreground">$60 each · PDF access after payment</p>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {mealPlans.map((entry) => (
+            <article key={entry.slug} className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 sm:p-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Ready-made</span>
+                <span className="rounded-full bg-secondary px-3 py-1 text-[11px] font-medium text-secondary-foreground">{entry.data.duration}</span>
+              </div>
+              <h4 className="mt-4 font-heading text-lg font-bold leading-snug text-foreground">{entry.data.title}</h4>
+              {entry.data.calorieTarget && <p className="mt-2 text-sm font-semibold text-foreground">{entry.data.calorieTarget}</p>}
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{entry.data.description}</p>
+              <ul className="mt-4 flex flex-col gap-2">
+                {entry.data.highlights.map((highlight) => (
+                  <li key={highlight} className="flex gap-2 text-xs leading-relaxed text-muted-foreground">
+                    <Check className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 border-t border-border pt-4">
+                <p className="font-heading text-2xl font-black text-foreground">{formatPrice(entry.data.priceInCents ?? 6000)}</p>
+                <form action={startQuickPlanCheckout.bind(null, entry.slug)} className="mt-3">
+                  <Button type="submit" className="h-11 w-full rounded-full bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                    <LockKeyhole data-icon="inline-start" /> Buy &amp; unlock PDF
+                  </Button>
+                </form>
+                <p className="mt-2 text-center text-xs text-muted-foreground">Secure one-time checkout</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-12">
+        <div className="mb-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Training plans</p>
+          <h3 className="mt-2 font-heading text-xl font-bold text-foreground">More ready-made plans coming soon</h3>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {upcomingPlans.map((entry) => (
+            <article key={entry.slug} className="flex items-start gap-4 rounded-2xl border border-border bg-card/70 p-5 sm:p-6">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
+                <Clock3 className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">{entry.data.category === 'weight-training' ? 'Weight training' : 'Bodyweight training'} · Coming soon</p>
+                <h4 className="mt-1.5 font-heading text-lg font-bold text-foreground">{entry.data.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.data.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+        <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+        Quick Plans are general, ready-made templates—not individualized medical or nutrition advice. Review each plan&apos;s guidance and consult a qualified professional about personal health needs.
+      </p>
+    </section>
+  )
+}

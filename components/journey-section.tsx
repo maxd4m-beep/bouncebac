@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 const contactInfo = [
   { label: 'Phone', value: '(407) 489-7663' },
   { label: 'Email', value: 'bouncebackfittllc@gmail.com' },
-  { label: 'Service Area', value: 'Central Florida' },
+  { label: 'Service Area', value: 'Metro Atlanta to North Georgia' },
   { label: 'Hours', value: '7 days a week, 5AM – 8PM' },
 ]
 

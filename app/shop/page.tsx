@@ -5,11 +5,12 @@ import { PageHero } from '@/components/page-hero'
 import { MerchShop } from '@/components/merch-shop'
 import { ComboShop } from '@/components/combo-shop'
 import { ShopCategoryTabs } from '@/components/shop-category-tabs'
+import { QuickPlansShop } from '@/components/quick-plans-shop'
 
 export const metadata: Metadata = {
   title: 'Shop — BounceBackFiTT LLC',
   description:
-    'Explore personalized training and nutrition coaching from BounceBackFiTT LLC, then shop branded shirts, hoodies, hats, tumblers, and drawstring backpacks.',
+    'Shop ready-made $60 meal plans with protected PDF access after payment, explore personalized coaching, and browse BounceBackFiTT LLC apparel and gear.'
 }
 
 const offerings = [
@@ -85,14 +86,14 @@ const offerings = [
   },
   {
     name: 'Mobile Training',
-    price: 'Central FL',
-    priceNote: 'comes to you',
+    price: 'Georgia',
+    priceNote: 'Metro Atlanta to North Georgia',
     description:
       'I come to you — at home, outdoors, or any private setting. No gym memberships, no commute, and flexible scheduling around work, family, and travel.',
     features: [
       'No gym membership or commute',
       'Flexible scheduling 7 days a week, 5AM–8PM',
-      'Open to clients outside Central Florida',
+      'Serving Metro Atlanta to North Georgia',
     ],
     featured: false,
     cta: 'Inquire now',
@@ -105,7 +106,7 @@ export default function ShopPage() {
       <PageHero
         eyebrow="BounceBackFiTT LLC Shop"
         title="Train with purpose. Gear up."
-        description="Start with coaching built around your goals, or browse the BounceBackFiTT collection of everyday training gear."
+        description="Choose a ready-made $60 Quick Plan, explore coaching built around your goals, or browse BounceBackFiTT apparel and training gear."
       />
 
       <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-28">
@@ -151,6 +152,8 @@ export default function ShopPage() {
           </div>
           <p className="mt-8 text-center text-sm leading-relaxed text-muted-foreground">Pricing is tailored to your plan and goals. Book a free consultation and we&apos;ll put together the right package for you.</p>
         </section>
+
+        <QuickPlansShop />
 
         <section id="merchandise" aria-labelledby="merchandise-heading" className="mt-20 scroll-mt-28 border-t border-border pt-16 md:mt-28 md:pt-20">
           <div className="mb-2">

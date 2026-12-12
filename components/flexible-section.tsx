@@ -7,7 +7,7 @@ const meansForYou = [
 ]
 
 const mobileBullets = [
-  'Flexible scheduling across Central Florida',
+  'Flexible scheduling throughout Metro Atlanta and North Georgia',
   'Programs tailored to beginners, athletes, seniors, and advanced clients',
   'Free initial consultation to align goals and expectations',
 ]
@@ -39,8 +39,8 @@ export function FlexibleSection() {
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
               To better serve every client, I travel to the location of your choice and work around
               your schedule. That means no gym memberships, no commute, and no rigid studio hours. I
-              cover the Central Florida region and am open to discussing options for clients outside
-              my immediate area. Your first consultation is free, so you can understand the approach
+              serve Metro Atlanta to North Georgia and am open to discussing options beyond
+              those areas. Your first consultation is free, so you can understand the approach
               before committing to anything.
             </p>
 

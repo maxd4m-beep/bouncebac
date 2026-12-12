@@ -1,6 +1,9 @@
 'use server'
 
+import { randomUUID } from 'node:crypto'
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { getQuickPlanForCheckout } from '@/lib/quick-plans'
 import { stripe } from '@/lib/stripe'
 import {
   ADULT_SHIRT_COLORS,
@@ -81,4 +84,64 @@ export async function createTumblerCheckout(items: CartItem[]) {
 
   if (!session.url) throw new Error('Unable to create checkout session')
   return session.url
+}
+
+export async function startQuickPlanCheckout(planSlug: string, _formData: FormData): Promise<void> {
+  const planEntry = await getQuickPlanForCheckout(planSlug)
+  if (!planEntry) throw new Error('This quick plan is not available for purchase')
+
+  const requestHeaders = await headers()
+  const host = requestHeaders.get('host')
+  if (!host || !/^(localhost|127\.0\.0\.1)(:\d+)?$|^[a-z0-9.-]+(?::\d+)?$/i.test(host)) {
+    throw new Error('Unable to determine checkout return address')
+  }
+
+  const requestOrigin = requestHeaders.get('origin')
+  if (requestOrigin && new URL(requestOrigin).host.toLowerCase() !== host.toLowerCase()) {
+    throw new Error('Invalid checkout request origin')
+  }
+
+  const origin = `${/^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host) ? 'http' : 'https'}://${host}`
+  const priceInCents = planEntry.plan.data.priceInCents
+  if (!Number.isSafeInteger(priceInCents) || !priceInCents || priceInCents > 100_000) {
+    throw new Error('Quick plan price is invalid')
+  }
+
+  const session = await stripe.checkout.sessions.create(
+    {
+      mode: 'payment',
+      ui_mode: 'hosted_page',
+      client_reference_id: `quick-plan:${planSlug}`,
+      line_items: [
+        {
+          price_data: {
+            currency: 'usd',
+            unit_amount: priceInCents,
+            product_data: {
+              name: planEntry.plan.data.title,
+              description: planEntry.plan.data.description,
+            },
+          },
+          quantity: 1,
+        },
+      ],
+      metadata: {
+        productType: 'quick_plan',
+        quickPlanSlug: planSlug,
+        priceInCents: String(priceInCents),
+      },
+      payment_intent_data: {
+        metadata: {
+          productType: 'quick_plan',
+          quickPlanSlug: planSlug,
+        },
+      },
+      success_url: `${origin}/quick-plans/access?plan=${encodeURIComponent(planSlug)}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/shop#quick-plans`,
+    },
+    { idempotencyKey: randomUUID() },
+  )
+
+  if (!session.url) throw new Error('Unable to create quick-plan checkout')
+  redirect(session.url)
 }
