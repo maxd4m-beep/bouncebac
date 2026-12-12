@@ -6,7 +6,7 @@ import { FlexibleSection } from '@/components/flexible-section'
 export const metadata: Metadata = {
   title: 'Services — BounceBackFiTT LLC',
   description:
-    'Mobile personal training and sports nutrition across Central Florida — muscle gain, high-intensity, supersets, cardio, and performance nutrition coaching that comes to you.',
+    'Mobile personal training and sports nutrition through Metro Atlanta to North Georgia — muscle gain, high-intensity, supersets, cardio, and performance nutrition coaching that comes to you.',
 }
 
 export default function ServicesPage() {

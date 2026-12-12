@@ -37,7 +37,7 @@ export function SiteFooter() {
                 BounceBackFiTT LLC is a mobile personal training and sports nutrition business dedicated to
                 helping individuals of all fitness levels reclaim their health and fitness goals. Led by
                 certified Master Trainer, Personal Trainer, and Sports Nutritionist Frederick,
-                BounceBackFiTT LLC provides personalized training that comes to you across Central Florida.
+                BounceBackFiTT LLC provides personalized training that comes to you across Metro Atlanta and North Georgia.
               </p>
             </div>
 
@@ -68,7 +68,7 @@ export function SiteFooter() {
 
           <div className="flex flex-col gap-2 border-t border-border/80 px-6 py-4 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-9 lg:px-12">
             <span>© {new Date().getFullYear()} BounceBackFiTT LLC</span>
-            <span>Central Florida · Training that comes to you</span>
+            <span>Metro Atlanta to North Georgia · Training that comes to you</span>
           </div>
         </div>
       </div>
