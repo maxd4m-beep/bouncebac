@@ -4,5 +4,5 @@ description: A ready-made, non-customized bodyweight-training program. It will b
 category: bodyweight-training
 duration: Coming soon
 status: coming-soon
-sortOrder: 60
+sortOrder: 80
 ---
