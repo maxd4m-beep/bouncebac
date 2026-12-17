@@ -93,7 +93,7 @@ export async function QuickPlansShop() {
           {weightTrainingPlans.length > 0 && <p className="text-sm text-muted-foreground">$60 each · Fixed plans, no customization</p>}
         </div>
         {weightTrainingPlans.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {weightTrainingPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
           </div>
         ) : (

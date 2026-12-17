@@ -11,6 +11,7 @@ export const QUICK_PLAN_FILES = {
   'weight-training-plan': 'quick-plan-intensive-push-pull-legs.pdf',
   'weighted-body-part-split': 'quick-plan-weighted-body-part-split.pdf',
   'weighted-full-body-strength': 'quick-plan-weighted-full-body.pdf',
+  'intense-weighted-full-body-strength': 'quick-plan-intense-weighted-full-body.pdf',
 } as const
 
 type PurchasableQuickPlanSlug = keyof typeof QUICK_PLAN_FILES
