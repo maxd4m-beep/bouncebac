@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check, Clock3, LockKeyhole } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, LockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { startQuickPlanCheckout } from '@/app/shop/actions'
 import { getQuickPlansForCatalog } from '@/lib/quick-plans'
@@ -55,7 +55,6 @@ export async function QuickPlansShop() {
   const mealPlans = plans.filter(({ data }) => data.category === 'meal-plan' && data.status === 'published')
   const weightTrainingPlans = plans.filter(({ data }) => data.category === 'weight-training' && data.status === 'published')
   const calisthenicsPlans = plans.filter(({ data }) => data.category === 'calisthenics' && data.status === 'published')
-  const upcomingPlans = plans.filter(({ data }) => data.status === 'coming-soon')
 
   return (
     <section id="quick-plans" aria-labelledby="quick-plans-heading" className="mt-20 scroll-mt-28 border-t border-border pt-16 md:mt-28 md:pt-20">
@@ -76,64 +75,64 @@ export async function QuickPlansShop() {
         </div>
       </div>
 
-      <div className="mt-10">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Meal plans</p>
-            <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Four-week whole-food plans</h3>
-          </div>
-          <p className="text-sm text-muted-foreground">$60 each · PDF access after payment</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {mealPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
-        </div>
-      </div>
-
-      <div className="mt-12">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Weight training</p>
-            <h3 className="mt-2 font-heading text-xl font-bold text-foreground">Ready-made strength programs</h3>
-          </div>
-          {weightTrainingPlans.length > 0 && <p className="text-sm text-muted-foreground">$60 each · Fixed plans, no customization</p>}
-        </div>
-        {weightTrainingPlans.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {weightTrainingPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
-          </div>
-        ) : (
-          <p className="rounded-2xl border border-border bg-card/60 p-5 text-sm text-muted-foreground">Weight-training Quick Plans are coming soon.</p>
-        )}
-      </div>
-
-      {calisthenicsPlans.length > 0 && (
-        <div className="mt-12">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Calisthenics</p>
-              <h3 className="mt-2 font-heading text-xl font-bold text-foreground">30-day bodyweight challenges</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">$60 each · Fixed programs, no customization</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {calisthenicsPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
-          </div>
-        </div>
-      )}
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        {upcomingPlans.map((entry) => (
-          <article key={entry.slug} className="flex items-start gap-4 rounded-2xl border border-border bg-card/70 p-5 sm:p-6">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
-              <Clock3 className="size-5" aria-hidden="true" />
+      <div className="mt-10 flex flex-col gap-3">
+        <details className="group rounded-2xl border border-border bg-card">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6 [&::-webkit-details-marker]:hidden">
+            <span className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Meal Plans</span>
+              <span className="font-heading text-lg font-bold text-foreground">Four-week whole-food plans</span>
             </span>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">Bodyweight training · Coming soon</p>
-              <h4 className="mt-1.5 font-heading text-lg font-bold text-foreground">{entry.data.title}</h4>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.data.description}</p>
+            <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
+              <span>{mealPlans.length} plans · $60 each</span>
+              <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </span>
+          </summary>
+          <div className="border-t border-border p-4 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {mealPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
             </div>
-          </article>
-        ))}
+          </div>
+        </details>
+
+        <details className="group rounded-2xl border border-border bg-card">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6 [&::-webkit-details-marker]:hidden">
+            <span className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Weight Training</span>
+              <span className="font-heading text-lg font-bold text-foreground">Ready-made strength programs</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
+              <span>{weightTrainingPlans.length} plans · $60 each</span>
+              <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </span>
+          </summary>
+          <div className="border-t border-border p-4 sm:p-6">
+            {weightTrainingPlans.length > 0 ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {weightTrainingPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
+              </div>
+            ) : (
+              <p className="rounded-2xl border border-border bg-card/60 p-5 text-sm text-muted-foreground">Weight-training Quick Plans are coming soon.</p>
+            )}
+          </div>
+        </details>
+
+        <details className="group rounded-2xl border border-border bg-card">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6 [&::-webkit-details-marker]:hidden">
+            <span className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Calisthenics</span>
+              <span className="font-heading text-lg font-bold text-foreground">30-day bodyweight challenges</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
+              <span>{calisthenicsPlans.length} plans · $60 each</span>
+              <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </span>
+          </summary>
+          <div className="border-t border-border p-4 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {calisthenicsPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
+            </div>
+          </div>
+        </details>
       </div>
 
       <p className="mt-8 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
