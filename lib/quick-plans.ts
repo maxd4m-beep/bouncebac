@@ -8,6 +8,16 @@ export const QUICK_PLAN_FILES = {
   'meal-plan-2500-calorie': 'meal-plan-2500-calorie.pdf',
   'meal-plan-3000-calorie': 'meal-plan-3000-calorie.pdf',
   'meal-plan-3500-calorie': 'meal-plan-3500-calorie.pdf',
+  'weight-training-plan': 'quick-plan-intensive-push-pull-legs.pdf',
+  'weighted-body-part-split': 'quick-plan-weighted-body-part-split.pdf',
+  'weighted-full-body-strength': 'quick-plan-weighted-full-body.pdf',
+  'intense-weighted-full-body-strength': 'quick-plan-intense-weighted-full-body.pdf',
+  '30-day-burpee-challenge': '30-day-burpee-challenge.pdf',
+  '30-day-advanced-burpee-challenge': '30-day-advanced-burpee-challenge.pdf',
+  '30-day-full-body-calisthenics': '30-day-full-body-calisthenics.pdf',
+  '30-day-intense-full-body-calisthenics': '30-day-intense-full-body-calisthenics.pdf',
+  '30-day-advanced-pushup-routine': '30-day-advanced-pushup-routine.pdf',
+  '30-day-pushup-routine': '30-day-pushup-routine.pdf',
 } as const
 
 type PurchasableQuickPlanSlug = keyof typeof QUICK_PLAN_FILES
