@@ -9,7 +9,7 @@ export default defineConfig({
       schema: z.object({
         title: z.string().min(1),
         description: fields.textarea(),
-        category: z.enum(['meal-plan', 'weight-training', 'bodyweight-training']),
+        category: z.enum(['meal-plan', 'weight-training', 'calisthenics', 'bodyweight-training']),
         duration: z.string().min(1),
         calorieTarget: z.string().optional(),
         priceInCents: z.number().int().positive().optional(),

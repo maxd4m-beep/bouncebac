@@ -14,7 +14,11 @@ function QuickPlanCard({ entry }: { entry: QuickPlanEntry }) {
   const priceInCents = entry.data.priceInCents
   if (!priceInCents || !Number.isSafeInteger(priceInCents)) return null
 
-  const categoryLabel = entry.data.category === 'meal-plan' ? 'Meal plan' : 'Weight training'
+  const categoryLabel = entry.data.category === 'meal-plan'
+    ? 'Meal plan'
+    : entry.data.category === 'calisthenics'
+      ? 'Calisthenics'
+      : 'Weight training'
 
   return (
     <article className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 sm:p-6">
@@ -50,6 +54,7 @@ export async function QuickPlansShop() {
   const plans = await getQuickPlansForCatalog()
   const mealPlans = plans.filter(({ data }) => data.category === 'meal-plan' && data.status === 'published')
   const weightTrainingPlans = plans.filter(({ data }) => data.category === 'weight-training' && data.status === 'published')
+  const calisthenicsPlans = plans.filter(({ data }) => data.category === 'calisthenics' && data.status === 'published')
   const upcomingPlans = plans.filter(({ data }) => data.status === 'coming-soon')
 
   return (
@@ -100,6 +105,21 @@ export async function QuickPlansShop() {
           <p className="rounded-2xl border border-border bg-card/60 p-5 text-sm text-muted-foreground">Weight-training Quick Plans are coming soon.</p>
         )}
       </div>
+
+      {calisthenicsPlans.length > 0 && (
+        <div className="mt-12">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Calisthenics</p>
+              <h3 className="mt-2 font-heading text-xl font-bold text-foreground">30-day bodyweight challenges</h3>
+            </div>
+            <p className="text-sm text-muted-foreground">$60 each · Fixed programs, no customization</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {calisthenicsPlans.map((entry) => <QuickPlanCard key={entry.slug} entry={entry} />)}
+          </div>
+        </div>
+      )}
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {upcomingPlans.map((entry) => (
