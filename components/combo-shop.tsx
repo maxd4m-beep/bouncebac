@@ -43,13 +43,6 @@ export function ComboShop() {
   }
 
   return (
-    <section className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16" aria-labelledby="combo-packages-heading">
-      <div className="mb-8 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Better together</p>
-        <h3 id="combo-packages-heading" className="mt-3 font-heading text-2xl font-black tracking-tight text-foreground sm:text-3xl">Combo packages</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">Complete the set and save. Choose the colors for each item before adding a package to your cart.</p>
-      </div>
-
       <div className="grid gap-4 md:grid-cols-2">
         {COMBO_BUNDLES.map((bundle) => {
           const bundleSelections = getSelections(bundle)
@@ -109,6 +102,5 @@ export function ComboShop() {
           )
         })}
       </div>
-    </section>
   )
 }

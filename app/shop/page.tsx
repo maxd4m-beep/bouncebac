@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { MerchShop } from '@/components/merch-shop'
-import { ComboShop } from '@/components/combo-shop'
 import { ShopCategoryTabs } from '@/components/shop-category-tabs'
 import { QuickPlansShop } from '@/components/quick-plans-shop'
 
@@ -162,7 +161,6 @@ export default function ShopPage() {
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">Browse BounceBackFiTT gear. Choose your color, add it to your cart, and check out securely.</p>
           </div>
           <MerchShop />
-          <ComboShop />
         </section>
       </section>
     </>
