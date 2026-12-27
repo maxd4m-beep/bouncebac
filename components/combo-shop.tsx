@@ -1,18 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Maximize2, ShoppingBag, X } from 'lucide-react'
+import { useCallback, useState } from 'react'
+import { ChevronDown, Maximize2, ShoppingBag } from 'lucide-react'
 import { COMBO_BUNDLES, DRAWSTRING_BAG_COLORS, HAT_COLORS, HOODIE_COLORS, ADULT_SHIRT_COLORS, TUMBLER_COLORS } from '@/lib/products'
 import type { CartVariantSelection } from '@/components/cart-context'
 import { useCart } from '@/components/cart-context'
-
-type LightboxPhoto = {
-  src: string
-  alt: string
-  bundleName: string
-  label: string
-  color: string
-}
+import { PhotoLightbox, type LightboxPhoto } from '@/components/photo-lightbox'
 
 const colorsByProduct: Record<string, { name: string; image: string }[]> = {
   'bouncebackfitt-snapback-hat': HAT_COLORS.map(({ name, image }) => ({ name, image })),
@@ -26,32 +19,7 @@ export function ComboShop() {
   const { addItem } = useCart()
   const [selections, setSelections] = useState<Record<string, CartVariantSelection[]>>({})
   const [lightboxPhoto, setLightboxPhoto] = useState<LightboxPhoto | null>(null)
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (!lightboxPhoto) return
-
-    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    closeButtonRef.current?.focus()
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setLightboxPhoto(null)
-      } else if (event.key === 'Tab') {
-        event.preventDefault()
-        closeButtonRef.current?.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      previousFocus?.focus()
-    }
-  }, [lightboxPhoto])
+  const closeLightbox = useCallback(() => setLightboxPhoto(null), [])
 
   function getSelections(bundle: (typeof COMBO_BUNDLES)[number]) {
     return selections[bundle.id] ?? bundle.includes.map((item) => ({
@@ -104,9 +72,8 @@ export function ComboShop() {
                       onClick={() => setLightboxPhoto({
                         src: option.image,
                         alt: `${selection.color} ${selection.label}`,
-                        bundleName: bundle.name,
-                        label: selection.label,
-                        color: selection.color,
+                        title: bundle.name,
+                        subtitle: `${selection.color} · ${selection.label}`,
                       })}
                       aria-label={`Enlarge photo of ${selection.color} ${selection.label} from ${bundle.name}`}
                       aria-haspopup="dialog"
@@ -163,34 +130,7 @@ export function ComboShop() {
         })}
       </div>
 
-      {lightboxPhoto && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={() => setLightboxPhoto(null)}>
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="bundle-photo-title"
-            className="relative flex w-full max-w-2xl flex-col rounded-2xl border border-border bg-card p-4 shadow-2xl sm:p-6"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={() => setLightboxPhoto(null)}
-              aria-label="Close enlarged photo"
-              className="absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-4 sm:top-4"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </button>
-            <div className="flex min-h-[260px] items-center justify-center rounded-xl bg-secondary/20 p-4 sm:min-h-[360px] sm:p-8">
-              <img src={lightboxPhoto.src} alt={lightboxPhoto.alt} className="max-h-[65vh] w-auto max-w-full object-contain" />
-            </div>
-            <div className="mt-4 pr-12">
-              <h3 id="bundle-photo-title" className="font-heading text-lg font-bold text-foreground">{lightboxPhoto.bundleName}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{lightboxPhoto.color} · {lightboxPhoto.label}</p>
-            </div>
-          </div>
-        </div>
-      )}
+      <PhotoLightbox photo={lightboxPhoto} onClose={closeLightbox} />
     </>
   )
 }
