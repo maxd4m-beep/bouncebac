@@ -66,7 +66,7 @@ const uploadedVideoPaths = [
   '1894687ba1f54233960180e21f5b8ffb.MOV',
   '1c5ad3eb222d44ffa784efc812210c05.MOV',
   '1de7ac5f98f3451db9345926d0acdb97.MOV',
-  '1dfeab47cc21417d847e3f27038c868a.MOV',
+  '1dfeab47cc21417d847e3f27038c868b.MOV',
   '1e32b6eb30bb4eadb65a641724ce9174.MOV',
   '22d84465562144a4b72bbacdf989eb55.MOV',
   '298bf16f90fa41f0be3e733b6217d9e6.MOV',
@@ -100,18 +100,17 @@ const uploadedVideoPaths = [
   'eecfa865b5e645dd969fccf5af18582a.MOV',
 ]
 
-const posterPhotos = [...recentPhotos, ...archivePhotos]
 const uploadedVideos: MediaItem[] = uploadedVideoPaths.map((fileName, index) => ({
   type: 'video',
   src: `/gallery/${fileName}`,
   label: `Community training video ${String(index + 1).padStart(2, '0')}`,
-  poster: posterPhotos[index].src,
+  poster: `/gallery/posters/${fileName.replace(/\.MOV$/i, '.jpg')}`,
 }))
 
 const galleryVideos: MediaItem[] = [
-  { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion', poster: '/gallery/photo-1.avif' },
-  { type: 'video', src: '/gallery/clip-2.mp4', label: 'Conditioning drill', poster: '/gallery/photo-2.avif' },
-  { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight', poster: '/gallery/photo-3.avif' },
+  { type: 'video', src: '/gallery/clip-1.mp4', label: 'Training session in motion', poster: '/gallery/posters/clip-1.jpg' },
+  { type: 'video', src: '/gallery/clip-2.mp4', label: 'Conditioning drill', poster: '/gallery/posters/clip-2.jpg' },
+  { type: 'video', src: '/gallery/clip-3.mp4', label: 'Mobile training highlight', poster: '/gallery/posters/clip-3.jpg' },
 ]
 
 const photos = [...recentPhotos, ...archivePhotos]
@@ -126,7 +125,7 @@ function PlayIcon({ className }: { className?: string }) {
   )
 }
 
-function VideoTile({ src, label }: { src: string; label: string }) {
+function VideoTile({ src, label, poster }: { src: string; label: string; poster: string }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
 
@@ -146,6 +145,7 @@ function VideoTile({ src, label }: { src: string; label: string }) {
         ref={videoRef}
         className="aspect-[4/5] w-full bg-black object-cover"
         src={src}
+        poster={poster}
         preload="none"
         muted
         loop
@@ -227,7 +227,7 @@ export function GalleryGrid() {
               </span>
             </button>
           ) : (
-            <VideoTile key={item.src} src={item.src} label={item.label} />
+            <VideoTile key={item.src} src={item.src} label={item.label} poster={item.poster} />
           ),
         )}
 
