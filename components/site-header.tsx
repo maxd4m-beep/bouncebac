@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, ShoppingBag, X } from 'lucide-react'
@@ -12,17 +12,19 @@ import { cn } from '@/lib/utils'
 type NavLink = {
   label: string
   href: string
-  /** Section id on the homepage this link scrolls to. */
+  /** Homepage section tracked while scrolling on the home page. */
   section?: string
+  /** Standalone page that should also activate this nav item. */
+  route?: string
 }
 
 const navLinks: NavLink[] = [
   { label: 'Home', href: '/#home', section: 'home' },
-  { label: 'About', href: '/#about', section: 'about' },
-  { label: 'Services', href: '/#services', section: 'services' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/#about', section: 'about', route: '/about' },
+  { label: 'Services', href: '/#services', section: 'services', route: '/services' },
+  { label: 'Gallery', href: '/gallery', route: '/gallery' },
+  { label: 'Shop', href: '/shop', route: '/shop' },
+  { label: 'Contact', href: '/contact', section: 'contact', route: '/contact' },
 ]
 
 const sectionIds = navLinks.map((l) => l.section).filter((s): s is string => Boolean(s))
@@ -34,20 +36,42 @@ function useActiveSection(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
 
-    function onScroll() {
-      const line = window.innerHeight * 0.35
+    let frame = 0
+
+    function updateActiveSection() {
+      frame = 0
+      const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0
+      const line = headerHeight + 64
       let current = sectionIds[0] ?? 'home'
       for (const id of sectionIds) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        if (el.getBoundingClientRect().top <= line) current = id
+        const element = document.getElementById(id)
+        if (element && element.getBoundingClientRect().top <= line) current = id
       }
       setActive(current)
     }
 
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate)
+    window.addEventListener('load', scheduleUpdate)
+    window.addEventListener('hashchange', scheduleUpdate)
+
+    const resizeObserver = new ResizeObserver(scheduleUpdate)
+    resizeObserver.observe(document.body)
+    document.fonts?.ready.then(scheduleUpdate).catch(() => {})
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
+      window.removeEventListener('load', scheduleUpdate)
+      window.removeEventListener('hashchange', scheduleUpdate)
+      resizeObserver.disconnect()
+    }
   }, [enabled])
 
   return active
@@ -57,21 +81,61 @@ export function SiteHeader() {
   const pathname = usePathname()
   const isHome = pathname === '/'
   const activeSection = useActiveSection(isHome)
+  const desktopNavRef = useRef<HTMLDivElement>(null)
+  const desktopLinkRefs = useRef(new Map<string, HTMLAnchorElement>())
+  const [indicator, setIndicator] = useState({ left: 0, width: 0 })
   const [open, setOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
   const { cart, cartCount, cartTotal, removeItem } = useCart()
+
+  function isActive(link: NavLink) {
+    if (isHome && link.section) return activeSection === link.section
+    if (!link.route) return false
+    return pathname === link.route || pathname.startsWith(`${link.route}/`)
+  }
+
+  const activeLabel = navLinks.find(isActive)?.label
+
+  useEffect(() => {
+    const nav = desktopNavRef.current
+    if (!nav) return
+
+    function measureIndicator() {
+      const currentNav = desktopNavRef.current
+      const activeLink = activeLabel ? desktopLinkRefs.current.get(activeLabel) : null
+      if (!currentNav || !activeLink) {
+        setIndicator((current) => (current.width === 0 ? current : { left: 0, width: 0 }))
+        return
+      }
+
+      const navRect = currentNav.getBoundingClientRect()
+      const linkRect = activeLink.getBoundingClientRect()
+      const next = { left: linkRect.left - navRect.left, width: linkRect.width }
+      setIndicator((current) =>
+        current.left === next.left && current.width === next.width ? current : next,
+      )
+    }
+
+    measureIndicator()
+    const observer = new ResizeObserver(measureIndicator)
+    observer.observe(nav)
+    const activeLink = activeLabel ? desktopLinkRefs.current.get(activeLabel) : null
+    if (activeLink) observer.observe(activeLink)
+    window.addEventListener('resize', measureIndicator)
+    document.fonts?.ready.then(measureIndicator).catch(() => {})
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measureIndicator)
+    }
+  }, [activeLabel, pathname])
 
   function checkout() {
     startTransition(async () => {
       const url = await createTumblerCheckout(cart)
       window.location.assign(url)
     })
-  }
-
-  function isActive(link: NavLink) {
-    if (link.section) return isHome && activeSection === link.section
-    return pathname === link.href || pathname.startsWith(`${link.href}/`)
   }
 
   return (
@@ -94,32 +158,39 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-8">
-            {navLinks.map((link) => {
-              const active = isActive(link)
-              return (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'relative text-sm font-medium transition-colors hover:text-foreground',
-                      active ? 'text-foreground' : 'text-muted-foreground',
-                    )}
-                  >
-                    {link.label}
-                    <span
-                      aria-hidden="true"
+          <div ref={desktopNavRef} className="relative">
+            <ul className="flex items-center gap-8">
+              {navLinks.map((link) => {
+                const active = isActive(link)
+                return (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      ref={(element) => {
+                        if (element) desktopLinkRefs.current.set(link.label, element)
+                        else desktopLinkRefs.current.delete(link.label)
+                      }}
+                      aria-current={active ? (isHome && link.section ? 'location' : 'page') : undefined}
                       className={cn(
-                        'absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-primary transition-all duration-300',
-                        active ? 'w-full opacity-100' : 'w-0 opacity-0',
+                        'relative text-sm font-medium transition-colors duration-300 hover:text-foreground',
+                        active ? 'text-foreground' : 'text-muted-foreground',
                       )}
-                    />
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+            <span
+              aria-hidden="true"
+              className={cn(
+                'pointer-events-none absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-primary transition-[width,transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                indicator.width > 0 ? 'opacity-100' : 'opacity-0',
+              )}
+              style={{ width: indicator.width, transform: `translateX(${indicator.left}px)` }}
+            />
+          </div>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -175,7 +246,7 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    aria-current={active ? 'page' : undefined}
+                    aria-current={active ? (isHome && link.section ? 'location' : 'page') : undefined}
                     className={cn(
                       'block rounded-xl px-4 py-3 text-sm font-medium transition-colors',
                       active
@@ -183,7 +254,16 @@ export function SiteHeader() {
                         : 'text-muted-foreground hover:bg-card hover:text-foreground',
                     )}
                   >
-                    {link.label}
+                    <span className="relative inline-block">
+                      {link.label}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full bg-primary transition-all duration-300 motion-reduce:transition-none',
+                          active ? 'opacity-100' : 'scale-x-0 opacity-0',
+                        )}
+                      />
+                    </span>
                   </Link>
                 </li>
               )
