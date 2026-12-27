@@ -225,7 +225,7 @@ export function MerchShop() {
             </span>
           </summary>
           <div className="border-t border-border p-4 sm:p-6">
-            <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">Choose the colors for each item before adding a package to your cart.</p>
+            <p className="mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">Save more when you bundle. Click any photo to enlarge it.</p>
             <ComboShop />
           </div>
         </details>
